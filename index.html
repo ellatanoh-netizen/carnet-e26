@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 jours pour me choisir</title>
+<meta name="theme-color" content="#4A1525">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon journal">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bord:#722F37;--bord-d:#4A1525;--gold:#C9A66B;--gold-d:#8A6830;--ivory:#FFF8F0;--paper:#FAEFE0;--ink:#3B1C24;--soft:#7B5A62;--line:rgba(201,166,107,.6);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--disp:'Playfair Display',Georgia,serif;--tab:62px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--ivory);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.45;color-scheme:light;overscroll-behavior:none;touch-action:manipulation}
+body{-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--bord);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.gold{background:linear-gradient(120deg,#EBD6A6 0%,#C9A66B 40%,#A8844A 68%,#E3C98F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.orn{display:block;width:150px;height:38px;color:var(--gold);margin:0 auto}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.enter{animation:enter .55s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#cover{overflow-y:auto;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--gold);padding:calc(env(safe-area-inset-top) + 48px) 40px calc(env(safe-area-inset-bottom) + 48px);background:radial-gradient(120% 85% at 50% 30%,#8A3A44 0%,#722F37 38%,#4A1525 100%);transition:opacity 1s ease,transform 1s ease,visibility 0s linear 1s}
+#cover.open{opacity:0;transform:scale(1.07);visibility:hidden;pointer-events:none}
+#cover::before,#cover::after{content:"";position:absolute;pointer-events:none}
+#cover::before{inset:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);border:1px solid var(--gold)}
+#cover::after{inset:calc(env(safe-area-inset-top) + 19px) 19px calc(env(safe-area-inset-bottom) + 19px);border:1px solid rgba(201,166,107,.45)}
+#cover .corner{position:absolute;width:54px;height:54px;color:var(--gold)}
+#cover .c1{top:calc(env(safe-area-inset-top) + 22px);left:22px}
+#cover .c2{top:calc(env(safe-area-inset-top) + 22px);right:22px;transform:scaleX(-1)}
+#cover .c3{bottom:calc(env(safe-area-inset-bottom) + 22px);left:22px;transform:scaleY(-1)}
+#cover .c4{bottom:calc(env(safe-area-inset-bottom) + 22px);right:22px;transform:scale(-1,-1)}
+#cover .name{font-family:var(--disp);font-weight:500;font-size:50px;letter-spacing:.42em;margin:18px 0 0 .42em}
+#cover .rule{width:70px;height:1px;background:var(--gold);margin:22px auto;opacity:.8}
+#cover .title{font-family:var(--serif);font-style:italic;font-weight:500;font-size:34px;line-height:1.1}
+#cover .sub{font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:20px;line-height:1.7;color:#E3CD9F}
+#cover .quote{border:0;padding:0;font-style:italic;font-size:21px;line-height:1.4;margin-top:26px;color:#EAD7AE;max-width:280px}
+#cover .go{margin-top:12px;border:1px solid var(--gold);padding:13px 30px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);background:rgba(74,21,37,.35);transition:background .3s}
+#cover .go:active{background:rgba(201,166,107,.2)}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#FFFDF9 0%,var(--ivory) 55%,#F8EBDA 100%)}
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}
+.wrap{max-width:540px;margin:0 auto}
+#tabs{display:flex;background:var(--bord-d);border-top:1px solid var(--gold);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px rgba(74,21,37,.18)}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:rgba(201,166,107,.62);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;min-height:var(--tab);position:relative}
+#tabs button.on{color:#F4E5C4}
+#tabs button.on::after{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--gold)}
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 12px);transform:translate(-50%,14px);background:var(--bord-d);color:var(--gold);border:1px solid var(--gold);padding:5px 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .4s,transform .4s;z-index:70;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.warn{background:#7A1F1F;color:#FFE9C7}
+
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
+.dh .nav{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--bord);display:flex;align-items:center;justify-content:center;flex:none}
+.dh .nav[disabled]{opacity:.25}
+.dhc{text-align:center;min-width:0}
+.phase{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.dn{font-family:var(--disp);font-size:20px;color:var(--bord);margin-top:2px}
+.dd{font-style:italic;color:var(--soft);font-size:17px}.dd::first-letter{text-transform:uppercase}
+.theme{font-family:var(--disp);font-weight:500;font-size:30px;line-height:1.18;color:var(--bord-d);text-align:center;margin:12px 4px 8px;text-wrap:balance}
+.intro{text-align:center;color:var(--soft);font-style:italic;font-size:20px;margin:0 6px 12px}
+.secs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 16px;position:sticky;top:-12px;z-index:5;background:var(--ivory)}
+.secs button{flex:1;padding:11px 2px 9px;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);position:relative}
+.secs button small{display:block;font-size:11px;letter-spacing:.05em;text-transform:none;font-style:italic;opacity:.85;margin-top:1px}
+.secs button.on{color:var(--bord);font-weight:600}
+.secs button.on::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:var(--bord)}
+.secs button.ok::before{content:"";position:absolute;top:7px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+.card{background:#FFFCF7;border:1px solid var(--line);padding:20px 18px;margin-bottom:16px;position:relative;box-shadow:inset 0 0 0 4px #FFFCF7,inset 0 0 0 5px rgba(201,166,107,.32),0 8px 22px rgba(114,47,55,.06)}
+.kick{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kick span{letter-spacing:.06em;text-transform:none;font-style:italic;font-size:15px;color:var(--soft)}
+.card h2{font-family:var(--disp);font-weight:500;font-size:23px;color:var(--bord);line-height:1.25;margin-bottom:8px}
+.card p{margin-bottom:10px}
+.fl{display:block;margin:0 0 20px}
+.fl:last-child{margin-bottom:6px}
+.lab{display:block;font-size:18px;color:var(--bord-d);font-weight:600;margin-bottom:6px;line-height:1.3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ta,.in{width:100%;font:inherit;font-size:20px;color:var(--ink);background:transparent;border:0;border-radius:0;-webkit-appearance:none;appearance:none}
+.ta{resize:none;line-height:32px;padding:3px 2px 0;min-height:96px;overflow:hidden;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(201,166,107,.5) 31px,rgba(201,166,107,.5) 32px);background-attachment:local;border-bottom:1px solid rgba(201,166,107,.5)}
+.in{border-bottom:1px solid rgba(201,166,107,.75);padding:6px 2px;height:42px}
+.ta::placeholder,.in::placeholder{color:#AD959A;font-style:italic;opacity:1}
+.big .ta{min-height:320px}
+.sc{display:flex;align-items:center;gap:12px}
+.sc output{min-width:62px;text-align:center;font-family:var(--disp);font-size:20px;color:var(--bord)}
+.sc output.unset{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--soft)}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-style:italic;color:var(--soft);margin-top:-2px;padding-right:74px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold),var(--bord))}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--gold),var(--bord))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bord);border:2px solid var(--gold);margin-top:-11px;box-shadow:0 2px 6px rgba(74,21,37,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bord);border:2px solid var(--gold)}
+input[type=range].untouched::-webkit-slider-thumb{background:var(--ivory);border-color:var(--gold)}
+input[type=range].untouched::-moz-range-thumb{background:var(--ivory)}
+.sgrp{margin-bottom:18px}
+.sgrp .fl{margin-bottom:10px}
+.sgrp .lab{font-weight:500;margin-bottom:0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);padding:6px 13px;font-size:17px;color:var(--bord-d);background:transparent;border-radius:999px;transition:background .2s,color .2s}
+.chip.on{background:var(--bord);color:#F6E8C8;border-color:var(--bord)}
+.seg{display:flex;gap:0;flex-wrap:wrap}
+.seg .chip{border-radius:0;margin-right:-1px;flex:1;min-width:0;text-align:center;padding:7px 8px;font-size:16px}
+.seg .chip:first-child{border-radius:999px 0 0 999px}.seg .chip:last-child{border-radius:0 999px 999px 0;margin-right:0}
+.lrow{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.lrow .pre{white-space:nowrap;color:var(--gold-d);font-style:italic;font-size:18px}
+.lrow .in{flex:1;min-width:0}
+.rrow{margin-bottom:14px}
+.rrow .seg{margin-top:6px}
+.pair{margin-bottom:14px;padding-left:12px;border-left:2px solid var(--gold)}
+.pair .mini{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-top:2px}
+.quote{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 12px}
+.quote.aff{font-style:italic;font-size:23px;line-height:1.35;color:var(--bord-d)}
+.vref{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-top:6px;font-style:normal}
+.verse{font-size:21px;font-style:italic;color:var(--bord-d);line-height:1.4}
+.pray{font-style:italic;color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--gold);padding:11px 22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--bord);background:transparent;text-align:center;transition:background .25s,color .25s}
+.btn:active{background:rgba(201,166,107,.22)}
+.btn.pri{background:var(--bord);color:#F4E3BE;border-color:var(--bord-d)}
+.btn.block{display:block;width:100%}
+.btn.sm{padding:8px 14px;font-size:12px}
+.btn.danger{color:#8B1E1E;border-color:#C98A8A}
+.btn.done{background:rgba(201,166,107,.22);color:var(--bord-d)}
+.fin{display:flex;flex-direction:column;gap:10px;margin:22px 0 8px}
+.banner{border:1px solid var(--line);background:rgba(201,166,107,.12);padding:12px 14px;margin-bottom:14px;font-style:italic;text-align:center}
+.banner .btn{margin-top:8px}
+.page-t{font-family:var(--disp);font-weight:500;font-size:28px;color:var(--bord-d);text-align:center;margin:10px 0 4px}
+.page-s{text-align:center;color:var(--soft);font-style:italic;margin-bottom:12px}
+
+.ph{margin:22px 0 10px}
+.ph .phase{display:block;text-align:center}
+.ph h3{font-family:var(--disp);font-weight:500;font-size:21px;color:var(--bord);text-align:center;margin-top:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 6px;margin-top:12px}
+.med{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.med .c{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:17px;color:var(--bord);background:#FFFCF7;position:relative;transition:transform .2s}
+.med:active .c{transform:scale(.94)}
+.med .d{font-size:11.5px;color:var(--soft);white-space:nowrap}
+.med.part .c{box-shadow:inset 0 0 0 3px #FFFCF7,inset 0 0 0 4px var(--gold)}
+.med.full .c{background:linear-gradient(135deg,#E5CD9B,#C9A66B 60%,#B08A4E);color:var(--bord-d);box-shadow:inset 0 0 0 2px #FFFCF7,inset 0 0 0 3px #A8844A}
+.med.today .c{background:var(--bord);color:#F6E8C8;border-color:var(--bord-d);box-shadow:0 0 0 3px rgba(201,166,107,.45)}
+.med.sel .d{color:var(--bord);font-weight:600}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:22px;font-style:italic}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--gold);vertical-align:-1px;margin-right:5px}
+
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--serif);fill:var(--soft);font-size:11px}
+.ovr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(201,166,107,.35)}
+.ovr:last-child{border-bottom:0}
+.ovr b{flex:1;font-weight:600;color:var(--bord-d)}
+.ovr span{font-size:17px;color:var(--soft)}
+.ovr em{font-family:var(--disp);font-style:normal;color:var(--bord);min-width:70px;text-align:right}
+.bil{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid rgba(201,166,107,.35)}
+.bil:last-child{border-bottom:0}
+.bil b{display:block;color:var(--bord-d);font-weight:600}
+.bil small{color:var(--soft);font-style:italic;font-size:16px}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);border:1px solid var(--line);padding:3px 9px;white-space:nowrap}
+.tag.ok{background:var(--gold);color:var(--bord-d);border-color:var(--gold)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cmp .bar{height:7px;background:rgba(201,166,107,.28);position:relative}
+.cmp .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--bord)}
+.cmp .bar.g i{background:var(--gold)}
+.mrow{margin-bottom:16px}
+.mrow>b{display:block;font-weight:600;color:var(--bord-d);margin-bottom:5px}
+.mrow .line{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.mrow .line .bar{flex:1}
+.mrow .line em{font-family:var(--disp);font-style:normal;min-width:28px;text-align:right;color:var(--bord)}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.words div{border:1px solid var(--line);padding:10px 12px;font-style:italic;min-height:64px}
+.words small{display:block;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px}
+
+.gt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 16px}
+.gi{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(201,166,107,.35)}
+.gi:last-child{border-bottom:0}
+.gi p{flex:1;margin:0;overflow-wrap:anywhere}
+.gi small{display:block;color:var(--soft);font-style:italic;font-size:15px}
+.gi button{color:var(--soft);font-size:24px;line-height:1;padding:0 6px}
+.empty{font-style:italic;color:var(--soft);text-align:center;padding:12px 0}
+.set h2{margin-bottom:4px}
+.set .row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.set .hint{font-size:17px;color:var(--soft);font-style:italic}
+.set input[type=date]{font:inherit;font-size:20px;border:1px solid var(--line);background:#fff;padding:8px 10px;color:var(--ink);width:100%}
+.set .st{font-size:16px;color:var(--soft)}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--ivory);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 10px) 16px 50px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--bord);font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:8px 0}
+#dlg{position:fixed;inset:0;z-index:60;background:rgba(74,21,37,.55);display:none;align-items:center;justify-content:center;padding:24px;animation:fade .25s both}
+#dlg.show{display:flex}
+#dlg .box{background:var(--ivory);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--ivory),inset 0 0 0 6px rgba(201,166,107,.5);padding:28px 24px 22px;max-width:380px;width:100%;max-height:86%;overflow:auto;text-align:center}
+#dlg .box p{margin-bottom:16px}
+#dlg textarea{width:100%;height:170px;font:14px/1.3 ui-monospace,Menlo,monospace;border:1px solid var(--line);padding:8px;background:#fff;color:var(--ink);margin-bottom:12px}
+#dlg .bt{display:flex;flex-direction:column;gap:10px}
+.wel input{font:inherit;font-size:22px;border:1px solid var(--line);padding:10px;width:100%;background:#fff;text-align:center;margin-bottom:14px;color:var(--ink)}
+#cover .cin{margin:auto;display:flex;flex-direction:column;align-items:center;width:100%;position:relative;z-index:1}
+#lockForm{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:22px}
+#lockForm .pw{width:100%;max-width:260px;font:inherit;font-size:20px;text-align:center;color:#F4E5C4;background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0;padding:8px 4px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+#lockForm .pw::placeholder{color:rgba(227,205,159,.6);font-style:italic;opacity:1}
+#lockMsg{font-size:15px;line-height:1.35;color:#EAD7AE;max-width:280px;min-height:8px;margin:0 0 4px}
+#lockMsg.err{color:#FFD2C2}
+#cover .lnk{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E3CD9F;text-decoration:underline;margin-top:10px;padding:8px}
+@media (max-height:760px){#cover .name{font-size:40px;margin-top:6px}#cover .rule{margin:12px auto}#cover .title{font-size:28px}#cover .sub{margin-top:10px}#cover .quote{margin-top:14px;font-size:18px}#lockForm{margin-top:14px}}
+.ltog{text-align:center;margin:4px 0 8px}
+.pin{display:block;width:100%;font:inherit;font-size:20px;text-align:center;border:1px solid var(--line);background:#fff;padding:10px;margin-bottom:10px;color:var(--ink);border-radius:0;-webkit-appearance:none}
+#dlg .bt a.btn{text-decoration:none}
+#dlg .st{font-size:15px;color:#8B1E1E;min-height:18px;margin:-4px 0 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="sprig" viewBox="0 0 160 40">
+<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<g id="br"><path d="M68 20C56 20 48 14 36 14C26 14 20 18 8 18"/><path d="M50 16C48 9 43 8 40 9C42 14 46 16 50 16Z"/><path d="M32 15C30 22 25 23 22 22C24 17 28 15 32 15Z"/><path d="M18 18C16 12 12 11 9 12C11 16 14 18 18 18Z"/></g>
+<use href="#br" transform="translate(160 0) scale(-1 1)"/>
+<g transform="translate(80 20)"><ellipse cx="0" cy="-7" rx="3.4" ry="7"/><ellipse cx="0" cy="-7" rx="3.4" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="3.4" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="3.4" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="3.4" ry="7" transform="rotate(288)"/><circle r="1.8" fill="currentColor"/></g>
+</g>
+</symbol>
+<symbol id="corner" viewBox="0 0 54 54">
+<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M2 52V16C2 8 8 2 16 2H52"/><path d="M9 52V20C9 14 14 9 20 9H52" opacity=".55"/><circle cx="16" cy="16" r="4.5"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><path d="M16 11.5C13 6 8 6 6 8"/><path d="M20.5 16C26 13 26 8 24 6"/></g>
+</symbol>
+</defs>
+</svg>
+
+<div id="cover" role="dialog" aria-label="Couverture du journal">
+<svg class="corner c1"><use href="#corner"/></svg><svg class="corner c2"><use href="#corner"/></svg><svg class="corner c3"><use href="#corner"/></svg><svg class="corner c4"><use href="#corner"/></svg>
+<div class="cin">
+<svg class="orn"><use href="#sprig"/></svg>
+<div class="name gold">ELLA</div>
+<div class="rule"></div>
+<div class="title gold">30 jours pour me choisir</div>
+<div class="sub">Mon journal de transformation<br>personnelle et spirituelle</div>
+<div class="quote">« Apprendre à m’aimer, à me respecter et à vivre sans culpabilité. »</div>
+<form id="lockForm" autocomplete="off">
+<input class="pw" id="pw1" type="password" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password">
+<input class="pw" id="pw2" type="password" placeholder="Confirmer le mot de passe" aria-label="Confirmer le mot de passe" autocomplete="new-password" style="display:none">
+<div id="lockMsg" role="status"></div>
+<button class="go" id="goOpen" type="submit">Ouvrir mon journal</button>
+<button class="lnk" id="lnkRestore" type="button" style="display:none">Restaurer une sauvegarde</button>
+<button class="lnk" id="lnkForgot" type="button">Mot de passe oublié ?</button>
+</form>
+</div>
+</div>
+
+<div id="app">
+<main id="main"></main>
+<nav id="tabs" aria-label="Navigation du journal"></nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgbox"></div></div>
+
+<script src="jspdf.min.js"></script>
+<script>
+"use strict";
+var KEY="ella30_journal_v1";
+var PHASES=[{n:"Me connaître",r:"Jours 1 à 7"},{n:"Me respecter et poser mes limites",r:"Jours 8 à 14"},{n:"Me faire confiance",r:"Jours 15 à 21"},{n:"Me valoriser et me choisir",r:"Jours 22 à 30"}];
+var ROMAN=["I","II","III","IV"];
+function phaseOf(n){return n<=7?0:n<=14?1:n<=21?2:3}
+var METRICS=[["mood","Humeur"],["energy","Énergie"],["stress","Stress"],["conf","Confiance en soi"],["peace","Paix intérieure"]];
+var EMOS=["Joie","Sérénité","Gratitude","Fierté","Tendresse","Enthousiasme","Espoir","Soulagement","Fatigue","Stress","Anxiété","Irritation","Colère","Tristesse","Culpabilité","Honte","Frustration","Solitude","Lassitude","Confusion"];
+var VALS=["Liberté","Justice","Famille","Foi","Excellence","Sérénité","Créativité","Loyauté","Authenticité","Générosité","Sécurité","Amitié","Croissance","Beauté","Honnêteté","Rigueur","Joie","Indépendance","Humilité","Courage","Simplicité","Reconnaissance"];
+
+function A(l,ph,rows){return{t:"area",l:l,ph:ph||"",rows:rows||4}}
+function L(l,ph){return{t:"line",l:l,ph:ph||""}}
+function S(l,lo,hi){return{t:"scale",l:l,lo:lo||"1",hi:hi||"10"}}
+function C(l,o,max){return{t:"chips",l:l,o:o,max:max||0}}
+function LI(l,n,pre,ph){return{t:"list",l:l,n:n,pre:pre||"",ph:ph||""}}
+function RW(l,n,o,ph){return{t:"rows",l:l,n:n,o:o,ph:ph||""}}
+function PA(l,n,a,b){return{t:"pairs",l:l,n:n,a:a,b:b}}
+function SC(l,items){return{t:"scales",l:l,items:items}}
+
+var DAYS=[
+{t:"Arriver chez moi",
+intro:"Avant de changer quoi que ce soit, il faut regarder honnêtement où tu en es. Aujourd'hui, pas de jugement et pas de solutions : un simple état des lieux de ta vie, tel qu'elle est.",
+ex:{t:"La carte de mon quotidien",min:15,txt:"Dresse la liste de tes rôles et responsabilités actuels : professionnels, associatifs, familiaux, amicaux, personnels. Pour chacun, indique honnêtement ce qu'il produit en toi : il te nourrit, il te coûte, ou les deux à la fois.",
+f:[RW("Mes rôles et mes responsabilités",8,["Me nourrit","Les deux","Me coûte"],"Un rôle ou une responsabilité"),A("Ce que je remarque en regardant cette carte","Ce qui me frappe, sans chercher de solution…"),L("Me décrire en trois mots, aujourd'hui","Trois mots, sans trop réfléchir")]},
+v:{r:"Psaume 139, 23-24",t:"Sonde-moi, ô Dieu, et connais mon cœur ! Éprouve-moi, et connais mes pensées ! Regarde si je suis sur une mauvaise voie, et conduis-moi sur la voie de l'éternité !"},
+med:"Ce verset ne demande pas à Dieu de te corriger, mais de te connaître, puis de te conduire. Se laisser sonder demande du courage : on s'attend souvent à y trouver des reproches, alors qu'on y trouve d'abord de l'attention. Aujourd'hui, regarde ta vie avec ce regard-là.",
+aff:"Je peux regarder ma vie telle qu'elle est, sans me juger.",
+pr:"Seigneur, tu me connais mieux que je ne me connais moi-même. Aujourd'hui, j'accepte de regarder ma vie avec honnêteté et douceur. Montre-moi ce qui me nourrit, ce qui m'épuise, et ce que j'ai cessé de voir. Que ce chemin commence dans la vérité et dans la paix. Amen.",
+int:"Aujourd'hui, je regarde sans corriger.",pro:"Prendre dix minutes seule, sans téléphone, pour écrire.",
+dq:"Qu'est-ce qui m'a le plus surprise en regardant la carte de mon quotidien ?"},
+
+{t:"Nommer ce que je ressens",
+intro:"Beaucoup de femmes très compétentes savent résoudre un problème avant d'avoir reconnu ce qu'il leur fait ressentir. Aujourd'hui, tu apprends à nommer avec précision : c'est une première forme de respect envers toi.",
+ex:{t:"L'inventaire de mes émotions",min:10,txt:"Choisis trois émotions que tu as traversées cette semaine. Pour chacune : où est-elle dans ton corps, et que cherche-t-elle à te dire ? Une émotion n'est ni un défaut ni un ordre, c'est une information.",
+f:[C("Les émotions les plus présentes cette semaine",EMOS,3),A("Dans mon corps, je la sens…","À quel endroit, avec quelle intensité…"),A("Ce qu'elle essaie de me dire","Ce dont elle me prévient ou ce qu'elle réclame…"),A("Ce que je fais habituellement pour ne pas la ressentir","Travail, activité, écran, rendre service…")]},
+v:{r:"Proverbes 4, 23",t:"Garde ton cœur plus que toute autre chose, car de lui viennent les sources de la vie."},
+med:"Garder son cœur n'est pas le blinder. C'est en prendre soin comme d'une source : savoir ce qui s'y mêle, ce qui la trouble, ce qui la fait couler. Ce que tu ne nommes pas finit par te gouverner.",
+aff:"Ce que je ressens est légitime, même quand je ne peux pas encore l'expliquer.",
+pr:"Père, tu connais chaque émotion qui me traverse. Apprends-moi à les accueillir sans les fuir et sans les juger. Donne-moi des mots justes pour dire ce qui se passe en moi, et le courage de t'en parler. Amen.",
+int:"Je prends le temps de ressentir avant de réagir.",pro:"Nommer une émotion à voix haute, au moins une fois dans la journée.",
+dq:"Quelle émotion ai-je eu le plus de mal à accueillir aujourd'hui, et pourquoi ?"},
+
+{t:"Ce qui compte vraiment",
+intro:"On vit souvent selon des attentes héritées, des habitudes ou la peur du regard des autres, plutôt que selon ses valeurs profondes. Aujourd'hui, tu identifies ce qui te guide vraiment.",
+ex:{t:"Mes cinq valeurs",min:15,txt:"Choisis cinq valeurs qui te ressemblent vraiment, pas celles qui font bien. Puis regarde ta semaine écoulée : ton temps et ton énergie ont-ils servi ces valeurs ?",
+f:[C("Mes cinq valeurs",VALS,5),A("Une valeur que je sacrifie souvent, et pourquoi","Ce qui l'emporte sur elle, d'ordinaire…"),A("Une valeur que j'honore pleinement en ce moment","Un exemple concret de cette semaine…"),S("L'alignement actuel entre mes valeurs et ma vie","très éloigné","très aligné")]},
+v:{r:"Romains 12, 2",t:"Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence, afin que vous discerniez quelle est la volonté de Dieu, ce qui est bon, agréable et parfait."},
+med:"Être transformée commence par une pensée renouvelée : cesser de suivre le courant par réflexe pour choisir en conscience. Le discernement n'est pas une performance, c'est une écoute.",
+aff:"Je peux choisir ce qui compte pour moi, même si cela ne ressemble pas à ce qu'on attend de moi.",
+pr:"Seigneur, renouvelle ma manière de penser. Montre-moi ce qui est vraiment bon pour moi, et libère-moi de ce que j'ai adopté par habitude ou par peur. Aide-moi à vivre selon ce que tu as déposé en moi. Amen.",
+int:"Je fais un choix qui reflète une de mes valeurs.",pro:"Dire oui à une chose qui compte pour moi, même petite.",
+dq:"À quel moment aujourd'hui ai-je agi en accord avec mes valeurs, ou à leur encontre ?"},
+
+{t:"Qui je suis sans mes titres",
+intro:"Ton rôle, ton titre et tes projets décrivent ce que tu fais, pas ce que tu es. Aujourd'hui, tu cherches ce qui reste quand on retire tout cela.",
+ex:{t:"Dix phrases sans titre",min:15,txt:"Complète dix fois « Je suis… » sans mentionner ton travail, tes diplômes, tes responsabilités ni ce que tu accomplis pour les autres. Si cela résiste, c'est normal : note la résistance.",
+f:[LI("Je suis…",10,"Je suis ","…"),A("Ce que j'ai ressenti en faisant cet exercice","Ce qui a été facile, ce qui a bloqué…"),A("Ce que j'aimerais que l'on voie en moi, au-delà de ce que je fais","")]},
+v:{r:"Ésaïe 43, 1",t:"Ne crains pas, car je t'ai racheté, je t'ai appelé par ton nom : tu es à moi !"},
+med:"Avant d'avoir produit quoi que ce soit, tu étais déjà appelée par ton nom. Ton identité est reçue avant d'être construite. Rien de ce que tu réussis ne l'augmente, rien de ce que tu rates ne l'efface.",
+aff:"J'ai de la valeur avant d'avoir accompli quoi que ce soit.",
+pr:"Seigneur, tu m'as appelée par mon nom avant que je n'aie rien prouvé. Aide-moi à habiter cette identité reçue. Quand je me sens définie par mes résultats, ramène-moi à ta parole : je suis à toi. Amen.",
+int:"Je me présente à moi-même sans mes titres.",pro:"Consacrer un moment à quelque chose qui ne sert à rien et qui me plaît.",
+dq:"À quel moment ai-je eu besoin de me prouver quelque chose aujourd'hui ?"},
+
+{t:"La voix qui me parle",
+intro:"Tu te parles tous les jours, souvent plus durement que tu ne parlerais à une amie. Aujourd'hui, tu apprends à écouter cette voix, puis à lui répondre.",
+ex:{t:"Le procès-verbal de ma critique intérieure",min:15,txt:"Note les phrases que ta voix intérieure te répète le plus souvent. Demande-toi à qui elle ressemble : un parent, un ancien responsable, une attente sociale ? Puis réécris chaque phrase comme le ferait une amie lucide et bienveillante.",
+f:[PA("Ma voix et celle d'une amie",3,"La phrase qui me juge","Ce que me dirait une amie lucide et douce"),A("À qui ressemble cette voix ?","Une personne, une époque, un milieu…")]},
+v:{r:"Romains 8, 1",t:"Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ."},
+med:"Là où ta voix intérieure prononce un verdict, la parole de Dieu proclame un acquittement. La lucidité sur tes limites n'a pas besoin de condamnation : l'exigence peut exister sans le mépris.",
+aff:"Je peux être exigeante sans être dure avec moi-même.",
+pr:"Père, quand la voix de la condamnation s'élève en moi, rappelle-moi ta parole : il n'y a aucune condamnation pour celle qui est en toi. Apprends-moi à me parler avec vérité et douceur. Amen.",
+int:"Je remarque ma voix intérieure sans lui obéir.",pro:"Reformuler à voix haute une phrase dure que je me dis.",
+dq:"Quelle phrase dure ai-je pensée aujourd'hui, et comment l'aurais-je dite à une amie ?"},
+
+{t:"Ce dont j'ai besoin",
+intro:"Une femme habituée à porter les besoins des autres perd parfois le contact avec les siens. Aujourd'hui, tu prends ton propre pouls.",
+ex:{t:"Le bilan de mes besoins",min:10,txt:"Pour chaque besoin, note de 1 à 10 à quel point il est satisfait en ce moment. Puis choisis celui que tu négliges le plus.",
+f:[SC("Mes besoins en ce moment",["Sommeil et repos du corps","Mouvement et santé","Temps seule","Tendresse et affection","Amitiés vraies","Créativité et plaisir","Vie spirituelle","Joie et légèreté"]),L("Le besoin que je néglige le plus","Un seul"),A("Une chose très concrète que je peux faire cette semaine pour le nourrir","")]},
+v:{r:"Matthieu 11, 28",t:"Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."},
+med:"Jésus n'invite pas les forts à continuer : il invite les fatigués. Reconnaître sa fatigue n'est pas un aveu de faiblesse, c'est le premier geste pour recevoir du repos.",
+aff:"Mes besoins sont légitimes, ils n'ont pas à être mérités.",
+pr:"Seigneur, je viens à toi avec ma fatigue et tout ce que je porte. Montre-moi ce dont j'ai réellement besoin et donne-moi la permission de m'y consacrer. Apprends-moi à recevoir. Amen.",
+int:"Je réponds à l'un de mes besoins avant celui d'une autre personne.",pro:"Satisfaire mon besoin le plus négligé, même pendant quinze minutes.",
+dq:"Quel besoin ai-je entendu aujourd'hui, et qu'en ai-je fait ?"},
+
+{t:"Un premier regard en arrière",
+intro:"Une première semaine s'achève. Tu n'as rien à réussir aujourd'hui, seulement à relire et à retenir.",
+ex:{t:"Lettre à celle que j'étais",min:15,txt:"Écris une lettre à la femme que tu étais il y a cinq ans. Dis-lui ce que tu comprends aujourd'hui sur toi, ce qu'elle a porté trop seule et ce que tu voudrais lui épargner.",
+f:[A("Chère moi d'il y a cinq ans…","",12),A("Ce que j'ai appris sur moi cette semaine","")]},
+v:{r:"Psaume 23, 1-3",t:"L'Éternel est mon berger : je ne manquerai de rien. Il me fait reposer dans de verts pâturages, il me dirige près des eaux paisibles. Il restaure mon âme."},
+med:"Restaurer son âme est un verbe de berger : on ne le fait pas soi-même à coups de volonté. Tu es conduite vers le repos. Ce que tu as regardé cette semaine, tu n'as pas à le réparer seule.",
+aff:"Je n'ai pas à tout résoudre pour avancer.",
+pr:"Seigneur, merci pour cette première semaine. Tu m'as conduite là où je ne serais pas allée seule. Garde ce qui a été semé en moi et continue ton œuvre de restauration. Amen.",
+int:"J'accueille ce que cette semaine m'a montré.",pro:"Relire mes écrits de la semaine avec bienveillance.",
+dq:"Quelle découverte de cette semaine ai-je envie de garder précieusement ?",bil:1},
+
+{t:"La peur de décevoir",
+intro:"Derrière beaucoup de oui prononcés trop vite se cache la peur de décevoir. Aujourd'hui, tu regardes cette peur de près, avec les faits plutôt qu'avec l'imagination.",
+ex:{t:"Décevoir : ce qui se passe vraiment",min:15,txt:"Choisis une personne que tu crains de décevoir. Écris ce que tu imagines qu'il se passerait. Puis évalue honnêtement la probabilité, la gravité, et la manière dont tu y ferais face.",
+f:[L("La personne que je crains de décevoir",""),A("Ce que j'imagine qu'il se passerait",""),S("La probabilité réelle que cela arrive","très faible","certaine"),A("Si cela arrivait, ce que je ferais et ce qui resterait intact",""),A("Une petite déception que j'accepte de provoquer cette semaine","")]},
+v:{r:"Galates 1, 10",t:"Et maintenant, est-ce la faveur des hommes que je désire, ou celle de Dieu ? Est-ce que je cherche à plaire aux hommes ? Si je plaisais encore aux hommes, je ne serais pas serviteur de Christ."},
+med:"Plaire à tout le monde est une tâche impossible, et elle t'éloigne de la fidélité à toi-même. Être aimée n'oblige pas à être irréprochable. Les relations solides supportent une déception.",
+aff:"Je peux décevoir quelqu'un sans cesser d'être digne d'amour.",
+pr:"Seigneur, libère-moi de la crainte de décevoir qui gouverne tant de mes choix. Apprends-moi à rechercher d'abord ton regard, qui ne dépend ni de ma performance ni de mon silence. Amen.",
+int:"Je laisse quelqu'un être un peu déçu sans me précipiter pour réparer.",pro:"Ne pas m'excuser pour une chose qui n'est pas une faute.",
+dq:"Où ai-je agi aujourd'hui pour éviter de décevoir ?"},
+
+{t:"Le besoin de validation",
+intro:"Le compliment rassure, le silence inquiète. Si ta paix dépend du regard des autres, elle reste entre leurs mains. Aujourd'hui, tu repères où va ton besoin de validation.",
+ex:{t:"Enquête sur mes approbations",min:15,txt:"Pendant la journée, repère chaque moment où tu attends un retour, un merci, un signe de reconnaissance. Ce soir, relis : qu'espérais-tu vraiment recevoir ? Puis pose un acte, même discret, sans le raconter à personne.",
+f:[LI("Les moments où j'ai attendu un retour",3,"","Un moment, une situation…"),A("Ce que j'espérais entendre, au fond",""),A("Un acte accompli sans le dire à personne, et ce que j'ai ressenti","")]},
+v:{r:"Proverbes 29, 25",t:"La crainte des hommes tend un piège, mais celui qui se confie en l'Éternel est protégé."},
+med:"La crainte des autres est décrite comme un piège : on s'y prend en croyant se protéger. Celui qui se confie à Dieu trouve un lieu où il n'a pas à négocier sa valeur.",
+aff:"Ma valeur n'attend ni accord ni applaudissement pour exister.",
+pr:"Père, tu vois ce que personne ne voit. Délivre-moi de ce besoin constant d'être confirmée. Que ton regard suffise à m'établir, et que mes actes naissent de ma conviction plutôt que de l'attente d'un retour. Amen.",
+int:"Je fais une chose pour moi, sans la montrer.",pro:"Ne pas chercher de confirmation pour une décision ordinaire.",
+dq:"Qu'ai-je fait aujourd'hui sans attendre de reconnaissance ?"},
+
+{t:"Mes limites",
+intro:"Une limite n'est pas un mur contre les autres, c'est la forme de ton respect envers toi. Aujourd'hui, tu cherches où elles se situent, et comment ton corps t'avertit quand elles sont dépassées.",
+ex:{t:"La cartographie de mes limites",min:15,txt:"Pour chaque domaine, écris où se situe ta limite réelle, pas celle que tu t'imposes par devoir. Puis note le signal que ton corps ou ton humeur t'envoie quand elle est franchie.",
+f:[A("Mon temps : ce que je peux donner, ce que je ne peux plus",""),A("Mon énergie émotionnelle : ce que je peux porter pour les autres",""),A("Mes relations : ce que j'accepte et ce que je n'accepte plus",""),A("Le signal d'alerte dans mon corps quand je dépasse ma limite","Tension, fatigue, irritabilité, perte d'appétit…")]},
+v:{r:"Matthieu 22, 39",t:"Tu aimeras ton prochain comme toi-même."},
+med:"Le commandement fait de l'amour de soi la mesure de l'amour des autres. On ne peut pas donner durablement ce qu'on se refuse. Poser une limite est une manière de rester disponible à long terme.",
+aff:"Mes limites ne sont pas un manque de générosité : elles me permettent de donner avec vérité.",
+pr:"Seigneur, tu as donné à mon corps et à mon cœur une mesure. Aide-moi à la reconnaître et à la respecter, sans honte ni excuses. Que mon don soit libre et non épuisé. Amen.",
+int:"Je repère le moment exact où je dépasse ma limite.",pro:"M'arrêter au premier signal de fatigue, sans attendre l'épuisement.",
+dq:"À quel moment mon corps m'a-t-il signalé une limite aujourd'hui ?"},
+
+{t:"Apprendre à dire non",
+intro:"Dire non demande de supporter l'inconfort de l'autre sans le réparer. Cela s'apprend comme une langue étrangère, avec des mots prêts et de la pratique.",
+ex:{t:"Mes trois façons de dire non",min:15,txt:"Rédige trois formulations de refus, de la plus douce à la plus ferme, qui te ressemblent. Puis choisis une demande réelle et modeste à laquelle tu diras non, ou pas tout de suite, aujourd'hui ou demain.",
+f:[L("Ma version douce","Merci de penser à moi, je ne peux pas m'engager cette fois."),L("Ma version claire","Non, ce n'est pas possible pour moi."),L("Ma version ferme","C'est non, et ma décision est prise."),A("La demande à laquelle j'ai dit non (ou que je prépare), et ce que j'ai ressenti","")]},
+v:{r:"Matthieu 5, 37",t:"Que votre parole soit oui, oui, non, non ; ce qu'on y ajoute vient du malin."},
+med:"Un oui qui ne sort pas d'un vrai consentement abîme celle qui le donne et celui qui le reçoit. La simplicité d'une parole claire est une forme d'honnêteté, et même une forme de paix.",
+aff:"Un non clair est plus honnête qu'un oui contraint.",
+pr:"Père, donne à mes paroles la clarté et la douceur. Que mon oui soit vrai et mon non sans justification excessive. Soutiens-moi quand l'inconfort de l'autre me pousse à céder. Amen.",
+int:"Je réponds par un oui ou un non sincère, sans me justifier.",pro:"Prendre un temps de réflexion avant de répondre à toute nouvelle demande.",
+dq:"Quel oui ai-je donné par réflexe aujourd'hui, et qu'aurait dit mon vrai désir ?"},
+
+{t:"Le repos sans culpabilité",
+intro:"Pour beaucoup de femmes performantes, le repos n'est accepté que mérité. Aujourd'hui, tu t'offres un repos non gagné, pour observer ce qui se lève en toi.",
+ex:{t:"Un temps pour rien",min:20,txt:"Aménage un temps de repos véritable, sans écran de travail et sans tâche déguisée (ranger, planifier, rattraper). Observe les pensées de culpabilité qui arrivent. Ne les combats pas : note-les.",
+f:[L("Le moment que j'ai choisi","Quand, où, combien de temps"),A("Les pensées de culpabilité qui sont arrivées",""),A("Ce que je me suis dit pour rester au repos",""),S("Mon niveau de détente après ce temps","agitée","détendue")]},
+v:{r:"Psaume 127, 2",t:"En vain vous levez-vous matin, vous couchez-vous tard, et mangez-vous le pain de douleur : il en donne autant à ses bien-aimés pendant leur sommeil."},
+med:"Le verset déclare que Dieu donne à ceux qu'il aime pendant qu'ils dorment. Le repos n'est pas une récompense après le travail : c'est le signe que l'on reçoit au lieu de produire. Dormir, c'est confier.",
+aff:"Je peux me reposer sans l'avoir mérité par mes efforts.",
+pr:"Seigneur, tu as fait du repos un commandement et un cadeau. Pardonne-moi de l'avoir traité comme un luxe. Apprends-moi à m'arrêter sans m'excuser, et à croire que le monde tient sans mon agitation. Amen.",
+int:"Je m'autorise à ne rien produire pendant un moment.",pro:"Aménager un temps de repos que je ne rattraperai pas.",
+dq:"Quelle culpabilité est apparue quand j'ai ralenti, et que me disait-elle ?"},
+
+{t:"Envie ou obligation",
+intro:"Une vie surchargée naît rarement d'une seule décision : elle vient d'une accumulation de oui. Aujourd'hui, tu fais le tri entre ce que tu veux, ce que tu dois, et ce que tu ne sais plus pourquoi tu fais.",
+ex:{t:"Le tri de mes engagements",min:20,txt:"Liste huit engagements actuels : projets, responsabilités, habitudes. Pour chacun, indique s'il vient d'une envie, d'une obligation réelle, ou d'une obligation que tu t'es imposée. Choisis-en un à alléger ou à lâcher.",
+f:[RW("Mes engagements actuels",8,["Envie","Obligation réelle","Je me l'impose"],"Un engagement"),A("L'engagement que je choisis d'alléger, et comment",""),A("Ce que cela me libérerait","")]},
+v:{r:"Luc 10, 41-42",t:"Marthe, Marthe, tu t'inquiètes et tu t'agites pour beaucoup de choses. Une seule chose est nécessaire. Marie a choisi la bonne part, qui ne lui sera point ôtée."},
+med:"Marthe n'est pas blâmée pour son service, mais pour son agitation. Jésus ne dévalue pas ce qu'elle fait : il lui montre qu'une chose compte plus que tout. Que ton service naisse de la présence, non de l'inquiétude.",
+aff:"Je peux choisir l'essentiel sans m'en excuser.",
+pr:"Seigneur, je m'agite pour beaucoup de choses. Montre-moi la seule qui compte aujourd'hui. Donne-moi la liberté de lâcher ce qui m'a été confié par habitude ou par peur de manquer. Amen.",
+int:"Je fais une seule chose à la fois, avec présence.",pro:"Retirer un engagement non essentiel de mon agenda.",
+dq:"Qu'ai-je fait aujourd'hui par envie, et qu'ai-je fait par agitation ?"},
+
+{t:"Ma charte de respect de moi",
+intro:"Tu as exploré tes peurs et tes limites. Aujourd'hui, tu les transformes en engagements précis envers toi-même, une charte que tu pourras relire.",
+ex:{t:"Ma charte",min:20,txt:"Rédige cinq engagements envers toi-même, au présent et à la première personne. Ils doivent être concrets et tenables, par exemple : « Je m'accorde un temps de réflexion avant de dire oui. » Évite les formules vagues.",
+f:[LI("Mes cinq engagements",5,"Je m'engage à ","…"),A("Ce qui sera le plus difficile à tenir, et ce qui m'aidera","")]},
+v:{r:"Ésaïe 30, 15",t:"C'est dans le repos et le calme que sera votre salut, c'est dans la tranquillité et la confiance que sera votre force."},
+med:"Le texte rappelle que la force ne passe pas par l'agitation mais par le calme et la confiance. Il ajoute que ce chemin n'a pas toujours été voulu : le calme se choisit.",
+aff:"Mon calme est une force, pas une absence d'ambition.",
+pr:"Père, merci pour les limites que j'ai appris à reconnaître. Affermis mes engagements envers moi-même. Quand je voudrai revenir à l'agitation, ramène-moi vers ton repos et ta confiance. Amen.",
+int:"Je relis ma charte et je choisis un engagement à honorer aujourd'hui.",pro:"Honorer un engagement de ma charte, un seul, avec soin.",
+dq:"Lequel de mes engagements ai-je tenu aujourd'hui, et lequel a résisté ?",bil:2},
+
+{t:"Écouter mon corps et mon intuition",
+intro:"Ton corps sait souvent avant toi : la tension avant un oui forcé, le soulagement après un non. Cette semaine, tu apprends à lui faire confiance comme source d'information.",
+ex:{t:"Le scan de mes décisions",min:15,txt:"Reprends trois décisions récentes. Pour chacune, rappelle-toi ce que ton corps t'a dit sur le moment (serrement, légèreté, fatigue) et si tu l'as écouté. Puis, avant une décision ordinaire aujourd'hui, fais deux minutes de scan corporel.",
+f:[PA("Trois décisions récentes",3,"La décision","Ce que mon corps m'a dit"),A("Une décision d'aujourd'hui prise après avoir écouté mon corps",""),A("Ce que j'observe : quand mon intuition était-elle juste ?","")]},
+v:{r:"1 Rois 19, 12",t:"Et après le feu, un murmure doux et léger."},
+med:"Dieu n'était ni dans le vent, ni dans le séisme, ni dans le feu : il était dans un murmure. Une voix intérieure juste est souvent discrète. Le bruit des obligations la couvre, le silence la révèle.",
+aff:"Je peux me fier à ce que je perçois, même quand je ne peux pas encore le prouver.",
+pr:"Seigneur, fais-moi entendre ta voix douce au milieu du bruit. Aiguise ma perception et apprends-moi à distinguer ce qui vient de la peur, de l'habitude et de toi. Amen.",
+int:"J'écoute mon corps avant de décider.",pro:"Faire une pause de deux minutes avant une décision, pour écouter.",
+dq:"Qu'est-ce que mon corps m'a dit aujourd'hui, et l'ai-je écouté ?"},
+
+{t:"Décider pour moi",
+intro:"Prendre une décision pour soi, sans la faire valider par dix personnes, est un acte d'autonomie. Aujourd'hui, tu t'exerces sur une décision réelle qui t'attend.",
+ex:{t:"Une décision, deux voix",min:20,txt:"Choisis une décision en suspens. Écris ce que veut la voix du devoir (ce qu'on attend de toi), puis ce que veut la voix du désir (ce que tu voudrais si personne n'était déçu). Termine par un petit pas concret.",
+f:[L("La décision en suspens",""),A("Ce que dit la voix du devoir",""),A("Ce que dit la voix du désir",""),A("Ce que je crains si je choisis pour moi",""),L("Mon premier pas, avec une date","")]},
+v:{r:"Proverbes 3, 5-6",t:"Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse ; reconnais-le dans toutes tes voies, et il aplanira tes sentiers."},
+med:"Il ne t'est pas demandé de renoncer à réfléchir, mais de ne pas t'y limiter. La confiance en Dieu n'annule pas ton intelligence : elle l'ouvre à une direction que tu ne contrôles pas entièrement.",
+aff:"J'ai le droit de décider pour moi, et d'apprendre en marchant.",
+pr:"Père, je te confie la décision qui m'attend. Donne-moi la lumière pour distinguer ce que je veux, ce que je dois et ce que je crains. Aplanis mon chemin, et donne-moi le courage de faire un pas. Amen.",
+int:"Je fais un pas vers une décision que je repousse.",pro:"Accomplir le premier pas que j'ai défini, sans attendre d'être certaine.",
+dq:"Qu'ai-je décidé aujourd'hui sans demander l'avis de personne ?"},
+
+{t:"Le perfectionnisme",
+intro:"Le perfectionnisme se présente comme une qualité, mais il cache souvent une peur : celle d'être jugée, rejetée ou prise en défaut. Aujourd'hui, tu t'exerces à l'imparfait.",
+ex:{t:"Faire à quatre-vingts pour cent",min:15,txt:"Choisis une tâche de faible enjeu et termine-la volontairement à 80 %. Rends-la ainsi, ou range-la. Observe ce qui se passe en toi et autour de toi.",
+f:[L("La tâche que j'ai laissée imparfaite",""),A("Ce que j'ai ressenti pendant et après",""),A("Ce qu'il s'est réellement passé",""),A("Ce que mon perfectionnisme essaie de protéger","")]},
+v:{r:"2 Corinthiens 12, 9",t:"Ma grâce te suffit, car ma puissance s'accomplit dans la faiblesse."},
+med:"La faiblesse n'est pas ici un échec à corriger : c'est le lieu où la grâce agit. Un perfectionnisme qui ne laisse aucune place à la faille ne laisse aucune place à Dieu non plus.",
+aff:"Ce qui est suffisamment bon est souvent déjà excellent.",
+pr:"Seigneur, tu connais ma peur de l'erreur. Apprends-moi à offrir mon travail sans en faire un verdict sur moi. Que ta grâce suffise là où mes efforts s'arrêtent. Amen.",
+int:"J'accepte qu'une chose soit finie sans être parfaite.",pro:"Rendre un travail ordinaire sans le relire trois fois.",
+dq:"Où ai-je laissé passer l'imperfection aujourd'hui, et qu'est-ce que cela m'a coûté ou apporté ?"},
+
+{t:"La peur de l'échec",
+intro:"L'échec que l'on redoute est souvent plus grand dans l'imagination que dans les faits. Aujourd'hui, tu regardes ta peur avec précision et tu reconnais ce que tes échecs passés t'ont réellement donné.",
+ex:{t:"Anatomie d'un échec",min:20,txt:"Pense à un projet que tu hésites à lancer ou à poursuivre. Décris le pire scénario réaliste, ta réaction et ton plan de repli. Puis relis un échec passé : qu'a-t-il construit en toi ?",
+f:[L("Le projet ou la décision concernés",""),A("Le pire scénario réaliste",""),A("Comment je m'en relèverais",""),A("Un échec passé : ce qu'il m'a appris et donné",""),S("Mon niveau de peur après avoir écrit tout cela","faible","très fort")]},
+v:{r:"Josué 1, 9",t:"Ne t'ai-je pas donné cet ordre : Fortifie-toi et prends courage ? Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras."},
+med:"Le courage promis ici n'est pas l'absence de crainte, mais la présence d'un compagnon. Dieu ne garantit pas que tout réussira : il promet d'être là dans tout ce que tu entreprendras.",
+aff:"Un échec est un événement, pas un verdict sur ce que je vaux.",
+pr:"Seigneur, tu connais mes peurs devant ce qui peut mal tourner. Fortifie-moi, et rappelle-moi que ta présence ne dépend pas de mes résultats. Donne-moi le courage d'essayer. Amen.",
+int:"Je tente une chose sans garantie de réussite.",pro:"Lancer un petit projet ou une conversation que je repousse par peur.",
+dq:"Qu'ai-je risqué aujourd'hui, et que m'a montré la suite ?"},
+
+{t:"Contrôle et lâcher-prise",
+intro:"Vouloir tout contrôler est une manière de se protéger de l'incertitude, mais cela épuise. Aujourd'hui, tu distingues ce qui dépend de toi, ce que tu peux influencer, et ce que tu dois confier.",
+ex:{t:"Trois cercles",min:15,txt:"Dans un premier cercle, ce qui dépend de toi. Dans un deuxième, ce que tu peux seulement influencer. Dans un troisième, ce qui ne dépend pas de toi. Place-y tes préoccupations actuelles, puis choisis une chose à confier à Dieu.",
+f:[A("Ce qui dépend de moi",""),A("Ce que je peux seulement influencer",""),A("Ce qui ne dépend pas de moi",""),L("Ce que je dépose aujourd'hui","")]},
+v:{r:"Psaume 46, 11",t:"Arrêtez, et sachez que je suis Dieu."},
+med:"L'ordre est simple : arrêtez, puis sachez. La connaissance de Dieu naît dans la pause. Lâcher prise n'est pas devenir passive : c'est reconnaître où s'arrête ton pouvoir, et où commence sa fidélité.",
+aff:"Je fais ma part, et je laisse le reste à plus grand que moi.",
+pr:"Père, je te remets ce que je ne peux pas contrôler. J'ouvre les mains. Donne-moi la sagesse de distinguer ce qui m'appartient de ce qui te revient, et la paix de laisser faire ce que tu fais. Amen.",
+int:"J'ouvre les mains sur une chose que je ne maîtrise pas.",pro:"Laisser quelqu'un faire à sa manière une chose que j'aurais faite autrement.",
+dq:"Qu'ai-je essayé de contrôler aujourd'hui, et qu'ai-je réussi à laisser ?"},
+
+{t:"Renoncer pour mieux choisir",
+intro:"Choisir, c'est renoncer. Cela vaut pour les projets, les rôles, certaines ambitions. Aujourd'hui, tu t'accordes le droit de ne plus tout porter, et de pleurer ce que tu laisses.",
+ex:{t:"Ce que je mets en pause",min:20,txt:"Choisis un projet, une responsabilité ou une ambition que tu peux suspendre, réduire ou arrêter. Écris ce que tu gagnes à y renoncer, ce que tu perds, et ce que tu ressens à l'idée de le laisser.",
+f:[L("Ce à quoi je renonce ou que je mets en pause",""),A("Ce que je perds réellement",""),A("Ce que je gagne : temps, énergie, clarté",""),A("Le deuil que je m'autorise : ce que je ressens",""),L("Comment je l'annonce, et à qui","")]},
+v:{r:"Ecclésiaste 3, 1",t:"Il y a un temps pour tout, un temps pour toute chose sous les cieux."},
+med:"Il y a un temps pour semer et un temps pour arracher. Savoir que les choses ont leur saison te permet d'arrêter sans te sentir en échec. Un renoncement choisi est un acte de maturité.",
+aff:"Renoncer à une chose, c'est dire oui à ce qui compte davantage.",
+pr:"Seigneur, tu sais ce que je porte et ce que je n'ose pas lâcher. Donne-moi le discernement de reconnaître les saisons de ma vie. Accompagne-moi dans ce que je laisse, et bénis ce que je choisis. Amen.",
+int:"Je laisse une chose derrière moi en conscience.",pro:"Annoncer ou noter un renoncement que j'ai tardé à assumer.",
+dq:"Qu'est-ce que renoncer a libéré, ou fait traverser, aujourd'hui ?"},
+
+{t:"Ce que Dieu a déjà tenu",
+intro:"Tu as exploré la confiance en toi. Elle s'enracine dans une confiance plus large : celle que tu places dans une fidélité qui t'a déjà portée. Aujourd'hui, tu recenses ce qui a tenu.",
+ex:{t:"Mon registre de fidélité",min:20,txt:"Note cinq moments où tu as été soutenue, protégée ou guidée alors que tu pensais ne pas y arriver. Pour chacun, écris ce qui s'est passé et ce que cela dit de la suite.",
+f:[PA("Cinq moments où j'ai été portée",5,"Le moment","Ce qui m'a portée"),A("Ce que cela change dans ma façon d'aborder l'inconnu","")]},
+v:{r:"Lamentations 3, 22-23",t:"Les bontés de l'Éternel ne sont pas épuisées, ses compassions ne sont pas à leur terme ; elles se renouvellent chaque matin. Oh ! que ta fidélité est grande !"},
+med:"Le prophète écrit ces mots au milieu des ruines. La fidélité de Dieu n'est pas décrite comme un souvenir lointain, mais comme une réalité qui se renouvelle chaque matin. Tu peux t'en souvenir sans nier ce qui reste difficile.",
+aff:"J'ai déjà traversé des choses que je croyais impossibles.",
+pr:"Seigneur, merci pour ta fidélité qui m'a portée jusqu'ici. Quand j'oublie, fais-moi souvenir. Renouvelle ma confiance, chaque matin, pour ce qui vient. Amen.",
+int:"Je me souviens de ce qui m'a portée jusqu'ici.",pro:"Remercier à voix haute pour une chose que je croyais acquise.",
+dq:"Quel souvenir de fidélité m'a le plus touchée aujourd'hui ?",bil:3},
+
+{t:"Reconnaître mes qualités",
+intro:"On sait souvent énumérer ses défauts et rester maladroite devant ses qualités. Aujourd'hui, tu apprends à reconnaître ce qui est bon en toi, sans fausse modestie ni emphase.",
+ex:{t:"Mes qualités, preuves à l'appui",min:20,txt:"Choisis cinq qualités qui te décrivent vraiment. Pour chacune, donne un fait précis qui le prouve. Ajoute un compliment reçu que tu as écarté et que tu acceptes de recevoir aujourd'hui.",
+f:[PA("Mes qualités et leurs preuves",5,"Ma qualité","Un fait qui le prouve"),A("Un compliment que j'ai écarté et que j'accepte aujourd'hui","")]},
+v:{r:"Psaume 139, 14",t:"Je te loue de ce que je suis une créature merveilleuse : tes œuvres sont admirables, et mon âme le reconnaît bien."},
+med:"L'étonnement du psalmiste n'est pas de l'orgueil, c'est de la reconnaissance. Reconnaître ce qui est beau en toi revient à honorer la main qui t'a faite.",
+aff:"Mes qualités sont réelles, et je peux les reconnaître sans m'en excuser.",
+pr:"Créateur, tu m'as formée avec soin. Apprends-moi à voir en moi ce que tu y as mis, avec gratitude plutôt qu'avec gêne. Que je reçoive les compliments sans les détourner. Amen.",
+int:"Je reçois un compliment sans le minimiser.",pro:"Dire simplement « merci » quand on reconnaît quelque chose en moi.",
+dq:"Quelle qualité en moi ai-je reconnue aujourd'hui ?"},
+
+{t:"Ma valeur au-delà de mes réussites",
+intro:"C'est le cœur du chemin. Tu as appris à associer ta valeur à ce que tu accomplis. Aujourd'hui, tu sépares ce que tu fais de ce que tu es.",
+ex:{t:"Ce que je fais, ce que je suis",min:20,txt:"Dans un premier temps, écris ce que tu accomplis en ce moment. Puis ce que tu es indépendamment de cela : une personne aimée, créée, appelée. Enfin, imagine une semaine où rien ne serait accompli : que resterait-il de ta valeur ?",
+f:[A("Ce que je fais : mes réalisations et mes responsabilités",""),A("Ce que je suis, indépendamment de ce que je fais",""),A("Si une semaine passait sans rien produire : ce que je craindrais, et ce qui resterait vrai",""),S("À quel point je crois que ma valeur ne dépend pas de mes résultats","pas du tout","pleinement")]},
+v:{r:"Éphésiens 2, 8-9",t:"Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu. Ce n'est point par les œuvres, afin que personne ne se glorifie."},
+med:"Si le plus grand don qui te soit fait vient en dehors de tes œuvres, ta valeur ne peut pas être indexée sur elles. Tu ne l'as pas gagnée, tu ne peux donc pas la perdre par un échec.",
+aff:"Je suis précieuse avant d'être performante.",
+pr:"Père, je confesse que j'ai cherché ma valeur dans mes accomplissements. Reçois mon besoin de prouver, et enracine-moi dans ta grâce. Que ce que je fais soit un don et non un paiement. Amen.",
+int:"Je vis cette journée comme quelqu'un dont la valeur est déjà reçue.",pro:"Terminer la journée sans me juger sur ce qui n'est pas fait.",
+dq:"Quand ai-je agi aujourd'hui depuis ma valeur reçue plutôt que pour la prouver ?"},
+
+{t:"Me pardonner",
+intro:"On accorde facilement aux autres ce qu'on se refuse à soi-même. Le pardon envers soi n'efface pas la responsabilité : il met fin à une punition qui ne répare rien.",
+ex:{t:"Lettre de pardon",min:20,txt:"Choisis une chose pour laquelle tu t'en veux encore : une décision, une parole, une occasion manquée. Écris les faits, ce que tu savais alors, ce que tu peux encore réparer, puis formule le pardon que tu t'accordes.",
+f:[L("Ce pour quoi je m'en veux",""),A("Ce que je savais et ce que je pouvais à ce moment-là",""),A("Ce que je peux encore réparer, ou accepter de ne pas pouvoir",""),A("Ma lettre de pardon : « Je te pardonne de… »","",8)]},
+v:{r:"Psaume 103, 12",t:"Autant l'orient est éloigné de l'occident, autant il éloigne de nous nos transgressions."},
+med:"Le texte parle d'une distance qui ne se mesure pas. Ce que Dieu pardonne n'est pas gardé en réserve pour être ressorti. Si Dieu ne le tient plus contre toi, il t'est permis de le poser.",
+aff:"Je peux apprendre de mes erreurs sans me punir pour elles.",
+pr:"Seigneur, je dépose devant toi ce que je me reproche. Accorde-moi ton pardon et la grâce de me pardonner moi-même. Que cette faute cesse d'être une sentence et devienne une leçon. Amen.",
+int:"Je cesse de me juger pour une chose passée.",pro:"Dire à voix haute : « Je me pardonne. »",
+dq:"Qu'ai-je lâché de ma culpabilité aujourd'hui ?"},
+
+{t:"La paix intérieure",
+intro:"La paix n'est pas l'absence de difficultés, c'est la qualité de ta présence au milieu d'elles. Aujourd'hui, tu construis un refuge intérieur auquel tu pourras revenir.",
+ex:{t:"Mon refuge intérieur",min:15,txt:"Définis trois ancrages concrets qui te ramènent à la paix : un lieu, un geste, une phrase. Puis pratique cinq minutes de respiration lente (inspire sur quatre temps, expire sur six) en répétant ta phrase.",
+f:[L("Mon lieu de paix",""),L("Mon geste d'apaisement","Main sur le cœur, épaules relâchées…"),L("Ma phrase d'ancrage","Une phrase courte et vraie"),S("Ma paix intérieure avant la respiration","agitée","paisible"),S("Ma paix intérieure après la respiration","agitée","paisible"),A("Ce que j'ai remarqué","")]},
+v:{r:"Jean 14, 27",t:"Je vous laisse la paix, je vous donne ma paix ; ce n'est pas comme le monde donne que je donne. Que votre cœur ne se trouble point, et ne s'alarme point."},
+med:"La paix de Christ se distingue de celle que le monde offre, qui dépend des circonstances. Elle est donnée, pas fabriquée. Tu n'as pas à la produire, seulement à la recevoir et à la laisser demeurer.",
+aff:"Je peux être en paix sans que tout soit réglé.",
+pr:"Seigneur, tu laisses ta paix. Que mon cœur ne se trouble pas. Quand l'agitation revient, ramène-moi à ce lieu intérieur où tu habites. Amen.",
+int:"Je choisis la paix plutôt que la précipitation.",pro:"Revenir à mon geste ou à ma phrase d'ancrage à trois moments de la journée.",
+dq:"Quand ai-je retrouvé la paix aujourd'hui, et comment ?"},
+
+{t:"Vivre le moment présent",
+intro:"Les perfectionnistes vivent souvent en avance : sur ce qu'il reste à faire, sur ce qui pourrait mal tourner. Aujourd'hui, tu t'entraînes à habiter l'instant.",
+ex:{t:"Un moment pleinement vécu",min:15,txt:"Choisis un moment ordinaire de la journée (un repas, une marche, une boisson chaude) et vis-le sans écran et sans autre tâche. Mobilise tes cinq sens. Décris-le ensuite avec précision.",
+f:[L("Le moment que j'ai choisi",""),A("Ce que j'ai vu, entendu, senti, goûté, touché",""),A("Les pensées qui m'ont éloignée du moment",""),A("Ce que cette présence m'a apporté","")]},
+v:{r:"Matthieu 6, 34",t:"Ne vous inquiétez donc pas du lendemain ; car le lendemain aura soin de lui-même. À chaque jour suffit sa peine."},
+med:"À chaque jour suffit sa peine : ce n'est pas un conseil d'insouciance mais de proportion. Tu es invitée à porter la journée que Dieu te donne, pas celle d'hier ni les dix prochaines.",
+aff:"Ce moment suffit, et je peux l'habiter pleinement.",
+pr:"Père, tu es présent dans ce moment. Ramène-moi à ce qui est devant moi. Délivre-moi de l'avance que je prends sur demain et des regrets que je traîne d'hier. Amen.",
+int:"Je fais une chose pleinement, avec toute mon attention.",pro:"Prendre un repas sans téléphone ni travail.",
+dq:"Où étais-je pleinement présente aujourd'hui ?"},
+
+{t:"Ce que je désire vraiment",
+intro:"À force de répondre aux attentes, on perd contact avec ses désirs. Aujourd'hui, tu leur redonnes une place, sans justification ni utilité.",
+ex:{t:"Mes envies, sans justification",min:15,txt:"Écris dix choses que tu aimerais vivre, essayer ou posséder, sans te demander si c'est raisonnable, rentable ou utile aux autres. Choisis-en une que tu réalises cette semaine.",
+f:[LI("Mes dix envies",10,"","Une envie…"),L("L'envie que je réalise cette semaine, et quand",""),A("Ce que j'ai ressenti en m'autorisant à désirer","")]},
+v:{r:"Sophonie 3, 17",t:"L'Éternel, ton Dieu, est au milieu de toi, comme un héros qui sauve ; il fera de toi sa plus grande joie."},
+med:"Dieu est décrit ici comme se réjouissant de toi. Ta joie n'est pas un détail pour lui. S'autoriser à désirer est aussi une manière d'accueillir ce qu'il a déposé en toi.",
+aff:"Mes désirs ont le droit d'exister avant d'être utiles.",
+pr:"Seigneur, tu te réjouis de moi. Apprends-moi à désirer sans honte et à recevoir la joie comme un cadeau. Montre-moi ce que tu as mis de beau dans mes envies. Amen.",
+int:"Je m'accorde une joie sans la justifier.",pro:"Réaliser une petite envie aujourd'hui.",
+dq:"Quelle envie ai-je entendue ou réalisée aujourd'hui ?"},
+
+{t:"Mon contrat avec moi",
+intro:"Se choisir n'est pas un grand geste unique : c'est une suite de petits choix répétés. Aujourd'hui, tu décides de ce qui devient non négociable dans ta vie.",
+ex:{t:"Mes non négociables",min:20,txt:"Définis cinq pratiques concrètes et réalistes qui protègent ta paix et ton énergie après ces trente jours : un rythme de sommeil, un temps seule, une limite, un moment spirituel, une joie. Précise la fréquence.",
+f:[L("Mon rythme de repos",""),L("Mon temps seule",""),L("Ma limite principale",""),L("Mon temps avec Dieu",""),L("Ma joie régulière",""),A("Ce qui risque de me faire reculer, et ma réponse","")]},
+v:{r:"Éphésiens 2, 10",t:"Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions."},
+med:"Tu es son ouvrage avant d'être ouvrière. Les bonnes œuvres sont préparées à l'avance : tu n'as pas à les inventer dans l'urgence. Elles découlent d'une identité reçue, pas d'une quête de preuve.",
+aff:"Je peux construire une vie qui me ressemble, pas à pas.",
+pr:"Seigneur, je te confie ces engagements. Que mes choix quotidiens deviennent une manière de t'honorer en m'honorant. Donne-moi la constance sans la dureté. Amen.",
+int:"Je tiens l'un de mes non négociables avec douceur.",pro:"Appliquer dès aujourd'hui l'un de mes non négociables.",
+dq:"Lequel de mes non négociables ai-je honoré aujourd'hui ?",bil:4},
+
+{t:"Lettre à celle que je deviens",
+intro:"Tu n'es plus tout à fait la femme qui a ouvert ce journal. Aujourd'hui, tu écris à celle que tu deviens, pour lui dire ce que tu veux qu'elle garde.",
+ex:{t:"Lettre à moi dans un an",min:25,txt:"Écris une lettre à toi-même dans un an. Rappelle ce que tu as appris, ce que tu as décidé, ce que tu espères, et ce que tu lui demandes de ne pas oublier quand la vie accélérera.",
+f:[A("Chère moi dans un an…","",12),L("La phrase que je veux retenir de ces trente jours","")]},
+v:{r:"Ésaïe 43, 18-19",t:"Ne pensez plus aux événements passés, et ne considérez plus les choses anciennes. Voici, je vais faire une chose nouvelle, sur le point d'arriver : ne la connaîtrez-vous pas ? Je mettrai un chemin dans le désert, et des fleuves dans la solitude."},
+med:"L'annonce ne nie pas le passé, elle t'en détache : tu es invitée à regarder ce qui germe. La renaissance ne consiste pas à devenir une autre, mais à cesser de t'obliger à rester celle que tu n'es plus.",
+aff:"Je peux devenir plus libre sans trahir celle que j'étais.",
+pr:"Seigneur, tu fais toute chose nouvelle. Merci pour ce qui a changé en moi. Garde ce qui est né, protège ce qui est fragile, et ouvre devant moi un chemin là où je ne le vois pas encore. Amen.",
+int:"Je m'adresse à celle que je deviens.",pro:"Relire une page écrite plus tôt dans ce journal.",
+dq:"Que veux-je promettre à celle que je deviens ?"},
+
+{t:"Me choisir",
+intro:"Ce n'est pas une ligne d'arrivée, c'est un point de départ. Tu as regardé, posé des limites, appris à te faire confiance, reconnu ta valeur. Aujourd'hui, tu te choisis, en conscience.",
+ex:{t:"Ma déclaration",min:20,txt:"Relis ton parcours. Rédige une déclaration personnelle, à voix haute si tu le peux, qui dit ce que tu choisis désormais. Décris-toi de nouveau en trois mots, puis ouvre le bilan comparatif de tes trente jours.",
+f:[A("Ma déclaration : « Je me choisis, et cela veut dire… »","",8),L("Me décrire en trois mots, aujourd'hui","Trois mots, sans trop réfléchir"),A("Ce qui a le plus changé en moi depuis le premier jour",""),A("Ce que je poursuis après ces trente jours","")]},
+v:{r:"Proverbes 31, 25",t:"Elle est revêtue de force et de gloire, et elle se rit de l'avenir."},
+med:"Cette femme n'est pas décrite par ses performances mais par sa dignité : elle est revêtue de force. Rire de l'avenir n'est pas nier le risque, c'est la sérénité de celle qui ne dépend plus de tout maîtriser.",
+aff:"Je me choisis, avec douceur et fermeté, aujourd'hui et les jours à venir.",
+pr:"Seigneur, merci pour ces trente jours. Tu m'as accompagnée dans ce que j'ai regardé, déposé, reçu. Garde-moi dans ce choix de moi-même, qui est aussi un choix de te faire confiance. Que ma vie porte la dignité, la paix et la liberté que tu m'offres. Amen.",
+int:"Je me choisis comme on accueille un cadeau reçu.",pro:"Relire ma déclaration à voix haute.",
+dq:"Que veux-je retenir de ce chemin, et comment vais-je continuer ?",fin:true}
+];
+
+var DOM0=["Estime de moi","Confiance en moi","Paix intérieure","Gestion de mes émotions","Capacité à poser mes limites","Repos sans culpabilité","Vie spirituelle","Joie et légèreté"];
+var DAY0={t:"Mon bilan personnel initial",
+intro:"Avant de commencer, prends le temps de poser une photographie honnête de là où tu en es. Ce bilan n'est pas un test : il te servira de point de repère pour mesurer, au trentième jour, le chemin parcouru.",
+ex:{t:"Mon état des lieux",min:20,txt:"Évalue chaque domaine de 1 à 10, tel qu'il est vraiment aujourd'hui, sans chercher à te montrer sous un meilleur jour. Réponds ensuite aux questions : elles t'accompagneront pendant les trente jours.",
+f:[SC("Où j'en suis aujourd'hui",DOM0),A("Ce qui m'amène ici","Pourquoi ce journal, et pourquoi maintenant…"),A("Ce qui me pèse le plus en ce moment",""),A("Ce que je fais encore pour les autres au détriment de moi",""),A("Ce que je voudrais pouvoir dire de moi dans trente jours",""),A("Mes plus grandes peurs au début de ce chemin","")]},
+v:{r:"Jérémie 29, 11",t:"Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance."},
+med:"Ces mots sont adressés à un peuple en exil, à un moment où l'avenir paraît fermé. Ils ne promettent pas l'absence d'épreuve : ils affirment un dessein de paix. Tu commences ce chemin non parce que tout va mal, mais parce qu'un avenir t'attend.",
+aff:"Je commence là où je suis, et c'est un bon endroit pour commencer.",
+pr:"Seigneur, je commence ce chemin devant toi. Tu connais mes projets et ceux que tu as pour moi. Donne-moi l'honnêteté de regarder où j'en suis, et la confiance que ce regard est le début d'une libération. Amen.",
+int:"Je regarde où j'en suis avec honnêteté et douceur.",pro:"Prendre un moment calme pour répondre sans me hâter.",
+dq:"Qu'ai-je découvert en dressant mon état des lieux ?"};
+function DD(n){return n===0?DAY0:DAYS[n-1]}
+var WORD1="x1_2",WORD30="x30_1";
+
+function exFields(n){return DD(n).ex.f.map(function(f,i){return Object.assign({id:"x"+n+"_"+i},f)})}
+function slidersField(when){return{t:"scales",id:"s_"+when,l:when==="am"?"Mon état ce matin":"Mon état ce soir",items:METRICS.map(function(m){return m[1]}),ends:["1","10"]}}
+function morningFields(n){var D=DD(n);return[
+slidersField("am"),
+{t:"area",id:"m_phys",l:"Comment est-ce que je me sens physiquement ?",ph:"Fatigue, tensions, énergie…",rows:2},
+{t:"area",id:"m_emot",l:"Et émotionnellement ?",ph:"Ce qui est là, simplement…",rows:2},
+{t:"area",id:"m_need",l:"De quoi ai-je besoin aujourd'hui ?",ph:"Un besoin, même petit…",rows:2},
+{t:"area",id:"m_intent",l:"Quelle intention personnelle est-ce que je souhaite poser ?",ph:D.int,rows:2},
+{t:"area",id:"m_promise",l:"Quelle petite promesse vais-je me faire ?",ph:D.pro,rows:2}]}
+function morningAfter(n){return[
+{t:"line",id:"m_aff",l:"Mon affirmation, avec mes mots",ph:"Je la reformule comme elle sonne vrai pour moi"},
+{t:"line",id:"m_verse",l:"Ce que ce verset éveille en moi",ph:"Un mot, une image, une phrase"},
+{t:"area",id:"m_prayer",l:"Ma prière, avec mes mots",ph:"Quelques lignes, comme elles viennent…",rows:3}]}
+function eveningFields(n){var D=DD(n);return[
+{t:"area",id:"e_dq",l:"Retour sur l'exercice du jour",ph:D.dq,rows:4},
+{t:"area",id:"e_app",l:"Qu'est-ce que j'ai apprécié chez moi aujourd'hui ?",ph:"Un geste, une décision, une qualité…",rows:3},
+{t:"chips",id:"e_emo",l:"Quelles émotions ai-je ressenties ?",o:EMOS,max:0},
+{t:"line",id:"e_emo_t",l:"Précisions sur mes émotions",ph:"En quelques mots, si je le souhaite",hide:1},
+{t:"seg",id:"e_limits",l:"Ai-je respecté mes besoins et mes limites ?",o:["Oui","En partie","Pas aujourd'hui"]},
+{t:"line",id:"e_limits_t",l:"Précisions sur mes limites",ph:"Ce qui l'a permis, ou ce qui m'a débordée",hide:1},
+{t:"area",id:"e_envie",l:"Qu'ai-je fait par envie ?",ph:"",rows:2},
+{t:"area",id:"e_oblig",l:"Qu'ai-je fait par obligation ?",ph:"",rows:2},
+{t:"seg",id:"e_appro",l:"Ai-je cherché l'approbation de quelqu'un ?",o:["Non","Un peu","Oui"]},
+{t:"line",id:"e_appro_t",l:"Précisions sur l'approbation",ph:"Auprès de qui, et à propos de quoi ?",hide:1},
+{t:"seg",id:"e_prom",l:"Ai-je tenu ma promesse envers moi-même ?",o:["Oui","En partie","Non"]},
+{t:"line",id:"e_prom_t",l:"Précisions sur ma promesse",ph:"Ce qui m'a aidée ou freinée",hide:1},
+{t:"area",id:"e_neg",l:"Quelle pensée négative ai-je eue ?",ph:"",rows:2},
+{t:"area",id:"e_neg2",l:"Comment puis-je la reformuler, plus juste et plus douce ?",ph:"",rows:2},
+{t:"list",id:"e_grat",l:"De quoi suis-je reconnaissante ?",n:3,pre:"Merci pour ",ph:"…"},
+{t:"area",id:"e_dieu",l:"Qu'est-ce que je souhaite déposer devant Dieu ce soir ?",ph:"Ce que je lui confie, ce que je lui laisse…",rows:3},
+slidersField("pm")]}
+function reviewFields(){return[
+{t:"area",id:"b0",l:"Ce que j'ai découvert sur moi cette semaine",rows:4},
+{t:"area",id:"b1",l:"Ce qui m'a le plus coûté",rows:3},
+{t:"area",id:"b2",l:"Où j'ai posé une limite ou choisi pour moi",rows:3},
+{t:"area",id:"b3",l:"Où je me suis encore oubliée",rows:3},
+{t:"scale",id:"b4",l:"Cette semaine, ma vie a surtout été guidée par…",lo:"l'obligation",hi:"l'envie"},
+{t:"area",id:"b5",l:"Ma plus belle victoire de la semaine",rows:3},
+{t:"area",id:"b6",l:"Ce que je veux garder, et ce que je veux laisser",rows:3},
+{t:"area",id:"b7",l:"Ce que je dépose devant Dieu",rows:3},
+{t:"line",id:"b8",l:"Mon intention pour la semaine qui vient",ph:""}]}
+function finalFields(){return[
+{t:"area",id:"f0",l:"Ce qui a le plus changé en moi, et que je n'attendais pas",rows:4},
+{t:"area",id:"f1",l:"Ce que je suis fière d'avoir osé",rows:3},
+{t:"area",id:"f2",l:"Ce que je veux continuer de pratiquer",rows:3},
+{t:"area",id:"f3",l:"Ce que je souhaite dire à Dieu, en gratitude",rows:3}]}
+
+var S0=function(){return{v:1,start:null,last:1,created:new Date().toISOString(),days:{},reviews:{},garden:{q:[],v:[],p:[],l:[]}}};
+var S=S0(),storeOK=true,ui={tab:"today",day:1,sec:"matin",garden:"q",metric:"mood",sheet:null,gap:true};
+
+var CR=(window.crypto&&window.crypto.subtle)||null,ENC=new TextEncoder(),DEC=new TextDecoder(),ITER=310000,IDBN="ella30_vault",VK="ella30_vault_v2";
+var vault=null,lastSaved=null,hiddenAt=0,pendingMode="unlock";
+function b64(buf){var a=new Uint8Array(buf),s="",i;for(i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
+function unb64(x){var b=atob(x),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function dKey(pw,salt,iter){return CR.importKey("raw",ENC.encode(pw),"PBKDF2",false,["deriveKey"]).then(function(k){return CR.deriveKey({name:"PBKDF2",salt:salt,iterations:iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+function seal(key,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return CR.encrypt({name:"AES-GCM",iv:iv},key,ENC.encode(JSON.stringify(obj))).then(function(ct){return{iv:b64(iv),ct:b64(ct)}})}
+function unseal(key,env){return CR.decrypt({name:"AES-GCM",iv:unb64(env.iv)},key,unb64(env.ct)).then(function(pt){return JSON.parse(DEC.decode(pt))})}
+function envelope(obj){return seal(vault.key,obj).then(function(x){return{app:"ella30",version:2,kdf:"PBKDF2-SHA256",iter:vault.iter,salt:b64(vault.salt),iv:x.iv,ct:x.ct,t:Date.now()}})}
+
+function idbOpen(){return new Promise(function(res,rej){if(!window.indexedDB){rej(new Error("noidb"));return}var r=indexedDB.open(IDBN,1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbGet(){return idbOpen().then(function(db){return new Promise(function(res,rej){var q=db.transaction("kv").objectStore("kv").get(VK);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){rej(q.error)}})})}
+function idbSet(v){return idbOpen().then(function(db){return new Promise(function(res,rej){var t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,VK);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})})}
+function idbDel(){return idbOpen().then(function(db){return new Promise(function(res){var t=db.transaction("kv","readwrite");t.objectStore("kv").delete(VK);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+function lsGet(){try{return JSON.parse(localStorage.getItem(VK))}catch(e){return null}}
+function readEnv(){return Promise.all([idbGet().catch(function(){return null}),Promise.resolve(lsGet())]).then(function(r){var a=r[0],b=r[1];if(a&&b)return(a.t||0)>=(b.t||0)?a:b;return a||b})}
+function writeEnv(env){var ok=0;return Promise.all([idbSet(env).then(function(){ok++}).catch(function(){}),Promise.resolve().then(function(){localStorage.setItem(VK,JSON.stringify(env));ok++}).catch(function(){})]).then(function(){if(!ok)throw new Error("store")})}
+
+function migrate(o){var d=S0();if(!o||typeof o!=="object")return d;
+d.start=typeof o.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.start)?o.start:null;
+var l=parseInt(o.last,10);d.last=isNaN(l)?0:Math.max(0,Math.min(30,l));d.created=o.created||d.created;d.lastExport=o.lastExport||null;
+if(o.days&&typeof o.days==="object")d.days=o.days;if(o.reviews&&typeof o.reviews==="object")d.reviews=o.reviews;
+["q","v","p","l"].forEach(function(k){if(o.garden&&Array.isArray(o.garden[k]))d.garden[k]=o.garden[k].filter(function(x){return x&&typeof x.t==="string"})});
+return d}
+
+var saveT=null,saving=false,dirty=false;
+function queue(){if(!vault)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(persist,250)}
+function persist(){clearTimeout(saveT);saveT=null;if(!vault)return Promise.resolve();if(saving){dirty=true;return Promise.resolve()}saving=true;dirty=false;
+return envelope(S).then(writeEnv).then(function(){storeOK=true;lastSaved=new Date();toast("Enregistré")}).catch(function(){storeOK=false;toast("Non enregistré : fais une sauvegarde",true)}).then(function(){saving=false;if(dirty)return persist()})}
+function flush(){if(saveT)persist()}
+window.addEventListener("pagehide",flush);
+document.addEventListener("visibilitychange",function(){if(document.hidden){hiddenAt=Date.now();flush()}else if(vault&&hiddenAt&&Date.now()-hiddenAt>60000){lock()}});
+function createVault(pw,data){var salt=crypto.getRandomValues(new Uint8Array(16));return dKey(pw,salt,ITER).then(function(k){vault={key:k,salt:salt,iter:ITER};S=migrate(data);saving=false;return persist().then(function(){if(!storeOK){vault=null;throw new Error("store")}})})}
+function lock(){if(!vault)return;var p=saveT?persist():Promise.resolve();p.then(function(){vault=null;S=S0();ui.sheet=null;closeDlg();document.getElementById("main").innerHTML="";var o=document.getElementById("sheet");if(o)o.remove();showCover("unlock")})}
+function setMsg(m,err){var e=document.getElementById("lockMsg");e.textContent=m||"";e.className=err?"err":""}
+function showCover(mode){pendingMode=mode;var p1=document.getElementById("pw1"),p2=document.getElementById("pw2");p1.value="";p2.value="";p2.style.display=mode==="setup"?"block":"none";p1.autocomplete=mode==="setup"?"new-password":"current-password";
+document.getElementById("goOpen").textContent=mode==="setup"?"Créer mon journal":"Ouvrir mon journal";document.getElementById("lnkRestore").style.display=mode==="setup"?"inline-block":"none";document.getElementById("lnkForgot").style.display=mode==="setup"?"none":"inline-block";
+setMsg(mode==="setup"?"Choisis un mot de passe de 8 caractères au moins. Il protège et chiffre ton journal sur cet appareil. Il ne peut pas être retrouvé : note-le en lieu sûr.":"");document.getElementById("cover").classList.remove("open")}
+function busy(b){var g=document.getElementById("goOpen");g.disabled=b;if(b)g.textContent="…"}
+function enter(first){document.getElementById("cover").classList.add("open");try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ui.sheet=null;ui.tab="today";ui.sec="matin";ui.gap=true;ui.bk=false;
+if(first||!S.start){ui.day=0;S.last=0;setTimeout(function(){if(!S.start)welcome();else render()},650);return}
+var r=rawToday();ui.day=Math.max(0,Math.min(30,S.last||0));if(r<1)ui.day=0;else if(r-(S.last||0)<=1)ui.day=todayN();render()}
+document.getElementById("lockForm").addEventListener("submit",function(e){e.preventDefault();var pw=document.getElementById("pw1").value;
+if(!CR){setMsg("Le chiffrement n'est pas disponible ici. Ouvre le journal dans Safari, à son adresse https.",true);return}
+if(pendingMode==="setup"){if(pw.length<8){setMsg("Il faut 8 caractères au moins.",true);return}if(pw!==document.getElementById("pw2").value){setMsg("Les deux mots de passe ne sont pas identiques.",true);return}
+busy(true);createVault(pw,S0()).then(function(){busy(false);enter(true)}).catch(function(){busy(false);showCover("setup");setMsg("Impossible d'enregistrer sur cet appareil. Vérifie que le navigateur n'est pas en navigation privée.",true)});return}
+if(!pw){setMsg("Saisis ton mot de passe.",true);return}
+busy(true);readEnv().then(function(env){if(!env)throw new Error("none");var salt=unb64(env.salt);return dKey(pw,salt,env.iter).then(function(k){return unseal(k,env).then(function(d){vault={key:k,salt:salt,iter:env.iter};S=migrate(d)})})}).then(function(){busy(false);document.getElementById("goOpen").textContent="Ouvrir mon journal";enter(false)}).catch(function(){busy(false);document.getElementById("goOpen").textContent="Ouvrir mon journal";setMsg("Mot de passe incorrect.",true);document.getElementById("pw1").select()})});
+document.getElementById("lnkRestore").addEventListener("click",function(){showRestore()});
+document.getElementById("lnkForgot").addEventListener("click",function(){openDlg('<p>Ton mot de passe ne peut pas être retrouvé : c\'est ce qui protège ton journal. Si tu as une sauvegarde et son mot de passe, tu peux effacer ce journal de cet appareil puis restaurer la sauvegarde.</p><div class="bt"><button type="button" class="btn danger" id="fE">Effacer ce journal de cet appareil</button><button type="button" class="btn" id="dOk">Retour</button></div>');document.getElementById("dOk").onclick=closeDlg;document.getElementById("fE").onclick=function(){closeDlg();ask("Toutes les pages enregistrées sur cet appareil seront définitivement effacées. Continuer ?","Effacer").then(function(ok){if(!ok)return;eraseAll().then(function(){showCover("setup");toast("Journal effacé de cet appareil")})})}});
+function eraseAll(){try{localStorage.removeItem(VK)}catch(e){}return idbDel().then(function(){vault=null;S=S0()})}
+
+var toastT=null;
+function toast(m,w){var t=document.getElementById("toast");t.textContent=m;t.className="show"+(w?" warn":"");clearTimeout(toastT);toastT=setTimeout(function(){t.className=""},w?3200:1400)}
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function T(s){return String(s==null?"":s).replace(/'/g,"’")}
+function h(s){return esc(T(s))}
+
+function dayObj(n,create){var d=S.days[n];if(!d&&create){d=S.days[n]={v:{},done:{}}}return d}
+function store(scope,create){var p=scope.split(":");if(p[0]==="d"){var d=dayObj(p[1],create);return d?d.v:null}
+if(p[0]==="r"){var r=S.reviews[p[1]];if(!r&&create){r=S.reviews[p[1]]={v:{}}}return r?r.v:null}return null}
+function gv(scope,id){var o=store(scope,false);return o?o[id]:undefined}
+function setVal(scope,id,val){var o=store(scope,true);var empty=val===""||val==null||(Array.isArray(val)&&!val.length);if(empty)delete o[id];else o[id]=val;queue()}
+function hasContent(n){var d=S.days[n];if(!d)return false;return Object.keys(d.v||{}).length>0}
+function status(n){var d=S.days[n];if(!d)return"";var dn=d.done||{};if(dn.light||(dn.matin&&dn.exercice&&dn.soir))return"full";return hasContent(n)||dn.matin||dn.exercice||dn.soir?"part":""}
+function mval(n,k){var a=gv("d:"+n,"s_pm_"+METRICS.findIndex(function(m){return m[0]===k}));if(a)return a;var b=gv("d:"+n,"s_am_"+METRICS.findIndex(function(m){return m[0]===k}));return b||null}
+
+function parseD(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function rawToday(){if(!S.start)return 1;var a=parseD(S.start),b=new Date();var t=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((t-a)/864e5)+1}
+function todayN(){return Math.max(1,Math.min(30,rawToday()))}
+function dateOf(n){var a=parseD(S.start||iso(new Date()));return new Date(a.getFullYear(),a.getMonth(),a.getDate()+n-1)}
+function fmtLong(d){return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+function fmtShort(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"}).replace(".","")}
+function fmtFull(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+
+function fld(scope,f){var id=f.id,v=gv(scope,id),D='data-s="'+scope+'" data-f="'+id+'"';
+switch(f.t){
+case"area":return'<label class="fl"><span class="lab">'+h(f.l)+'</span><textarea class="ta" rows="'+(f.rows||4)+'" placeholder="'+h(f.ph)+'" '+D+'>'+esc(v||"")+'</textarea></label>';
+case"line":return'<label class="fl"><span class="'+(f.hide?"sr":"lab")+'">'+h(f.l)+'</span><input class="in" type="text" autocomplete="off" placeholder="'+h(f.ph)+'" value="'+esc(v||"")+'" '+D+'></label>';
+case"scale":return'<div class="fl"><span class="lab">'+h(f.l)+'</span>'+rng(D,v,"")+'<div class="ends"><span>'+h(f.lo)+'</span><span>'+h(f.hi)+'</span></div></div>';
+case"scales":{var out='<div class="sgrp"><span class="lab">'+h(f.l)+'</span>';f.items.forEach(function(it,i){var vv=gv(scope,id+"_"+i);out+='<div class="fl"><span class="lab">'+h(it)+'</span>'+rng('data-s="'+scope+'" data-f="'+id+"_"+i+'"',vv,"")+'</div>'});return out+'<div class="ends"><span>1 : faible</span><span>10 : fort</span></div></div>'}
+case"chips":{var sel=Array.isArray(v)?v:[];return'<div class="fl"><span class="lab">'+h(f.l)+(f.max?' <i style="font-weight:400;color:var(--soft)">('+f.max+' au plus)</i>':"")+'</span><div class="chips">'+f.o.map(function(o){return'<button type="button" class="chip'+(sel.indexOf(o)>-1?" on":"")+'" data-chip="'+esc(o)+'" data-max="'+(f.max||0)+'" '+D+'>'+h(o)+'</button>'}).join("")+'</div></div>'}
+case"seg":return'<div class="fl"><span class="lab">'+h(f.l)+'</span>'+segs(D,f.o,v)+'</div>';
+case"list":{var o2='<div class="fl"><span class="lab">'+h(f.l)+'</span>';for(var i=0;i<f.n;i++){o2+='<div class="lrow">'+(f.pre?'<span class="pre">'+h(f.pre)+'</span>':'<span class="pre">'+(i+1)+'.</span>')+'<input class="in" type="text" autocomplete="off" aria-label="'+h(f.l)+" "+(i+1)+'" placeholder="'+h(f.ph)+'" value="'+esc(gv(scope,id+"_"+i)||"")+'" data-s="'+scope+'" data-f="'+id+"_"+i+'"></div>'}return o2+'</div>'}
+case"rows":{var o3='<div class="fl"><span class="lab">'+h(f.l)+'</span>';for(var j=0;j<f.n;j++){o3+='<div class="rrow"><input class="in" type="text" autocomplete="off" aria-label="'+h(f.l)+" "+(j+1)+'" placeholder="'+h(f.ph)+'" value="'+esc(gv(scope,id+"_"+j+"_t")||"")+'" data-s="'+scope+'" data-f="'+id+"_"+j+'_t">'+segs('data-s="'+scope+'" data-f="'+id+"_"+j+'_c"',f.o,gv(scope,id+"_"+j+"_c"))+'</div>'}return o3+'</div>'}
+case"pairs":{var o4='<div class="fl"><span class="lab">'+h(f.l)+'</span>';for(var k=0;k<f.n;k++){o4+='<div class="pair"><div class="mini">'+h(f.a)+'</div><input class="in" type="text" autocomplete="off" aria-label="'+h(f.a)+" "+(k+1)+'" value="'+esc(gv(scope,id+"_"+k+"_a")||"")+'" data-s="'+scope+'" data-f="'+id+"_"+k+'_a"><div class="mini">'+h(f.b)+'</div><input class="in" type="text" autocomplete="off" aria-label="'+h(f.b)+" "+(k+1)+'" value="'+esc(gv(scope,id+"_"+k+"_b")||"")+'" data-s="'+scope+'" data-f="'+id+"_"+k+'_b"></div>'}return o4+'</div>'}
+}return""}
+function rng(D,v,extra){return'<div class="sc"><input type="range" min="1" max="10" step="1" value="'+(v||5)+'" class="'+(v?"":"untouched")+'" '+D+' data-kind="num"><output class="'+(v?"":"unset")+'">'+(v?v+" / 10":"à placer")+'</output></div>'}
+function segs(D,opts,v){return'<div class="seg">'+opts.map(function(o){return'<button type="button" class="chip'+(v===o?" on":"")+'" data-seg="'+esc(o)+'" '+D+'>'+h(o)+'</button>'}).join("")+'</div>'}
+function fields(scope,list){return list.map(function(f){return fld(scope,f)}).join("")}
+function orn(){return'<svg class="orn" aria-hidden="true"><use href="#sprig"/></svg>'}
+
+function secBar(n){var d=S.days[n],dn=(d&&d.done)||{};var L2=[["matin","Matin","5 min"],["exercice","Exercice",DD(n).ex.min+" min"],["soir","Soir","10 min"],["libre","Libre",""]];
+return'<nav class="secs" aria-label="Moments de la journée">'+L2.map(function(x){return'<button type="button" data-act="sec" data-v="'+x[0]+'" class="'+(ui.sec===x[0]?"on":"")+(dn[x[0]]?" ok":"")+'">'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'<small>&nbsp;</small>')+'</button>'}).join("")+'</nav>'}
+function doneBtn(n,sec,label,next){var dn=(S.days[n]&&S.days[n].done)||{};var on=!!dn[sec];return'<div class="fin"><button type="button" class="btn '+(on?"done":"pri")+' block" data-act="done" data-v="'+sec+'" data-next="'+(next||"")+'">'+(on?"✓ "+label+" accompli : rouvrir":label)+'</button></div>'}
+
+function viewToday(){var n=ui.day,D=DD(n),ph=phaseOf(n),scope="d:"+n,html="";
+var raw=rawToday();
+if(backupDue()&&!ui.bk){html+='<div class="banner">Pense à enregistrer une sauvegarde de ton journal : elle protège tes pages si ton téléphone est perdu ou remplacé.<br><button type="button" class="btn sm" data-act="tab" data-v="set">Ouvrir les réglages</button> <button type="button" class="btn sm" data-act="bkoff">Plus tard</button></div>'}
+if(S.start&&raw<1&&n>0)html+='<div class="banner">Ton journal commence le '+h(fmtLong(parseD(S.start)))+'. Tu peux déjà explorer les pages.</div>';
+else if(ui.gap&&S.last&&raw-S.last>=2&&raw<=30&&n===S.last){html+='<div class="banner">Bon retour. Rien n\'est à rattraper : reprends où ton cœur t\'invite.<br><button type="button" class="btn sm" data-act="day" data-v="'+todayN()+'">Aller au jour '+todayN()+'</button></div>'}
+html+='<div class="dh"><button type="button" class="nav" data-act="prev" aria-label="Jour précédent"'+(n<=0?" disabled":"")+'><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dhc"><div class="phase">'+(n===0?"Avant de commencer":'Phase '+ROMAN[ph]+' · '+h(PHASES[ph].n))+'</div><div class="dn">'+(n===0?"Jour 0":'Jour '+n+' sur 30')+'</div><div class="dd">'+(n===0?"Mon point de départ":h(fmtLong(dateOf(n))))+'</div></div><button type="button" class="nav" data-act="next" aria-label="Jour suivant"'+(n>=30?" disabled":"")+'><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+html+=orn()+'<h1 class="theme">'+h(D.t)+'</h1><p class="intro">'+h(D.intro)+'</p>';
+var light=!!(S.days[n]&&S.days[n].light);
+html+='<div class="ltog"><button type="button" class="btn sm" data-act="light">'+(light?"Revenir à la journée complète":"Je suis fatiguée : version de 5 minutes")+'</button></div>';
+if(light)return html+viewLight(n);
+html+=secBar(n);
+if(ui.sec==="matin"){html+='<div class="card enter"><div class="kick">Mon rituel du matin<span>environ 5 minutes</span></div>'+fields(scope,morningFields(n))+'</div>'+
+'<div class="card enter"><div class="kick">Mon affirmation</div><div class="quote aff">'+h(D.aff)+'</div>'+fld(scope,morningAfter(n)[0])+'</div>'+
+'<div class="card enter"><div class="kick">Verset et méditation</div><div class="quote"><div class="verse">«&nbsp;'+h(D.v.t)+'&nbsp;»</div><div class="vref">'+h(D.v.r)+'</div></div><p>'+h(D.med)+'</p>'+fld(scope,morningAfter(n)[1])+'</div>'+
+'<div class="card enter"><div class="kick">Prière du jour</div><p class="pray">'+h(D.pr)+'</p>'+fld(scope,morningAfter(n)[2])+'</div>'+doneBtn(n,"matin","J'ai terminé mon matin","exercice")}
+else if(ui.sec==="exercice"){var X=D.ex;html+='<div class="card enter"><div class="kick">Exercice du jour<span>environ '+X.min+' minutes</span></div><h2>'+h(X.t)+'</h2><p>'+h(X.txt)+'</p></div><div class="card enter'+(n===7||n===29?" big":"")+'">'+fields(scope,exFields(n))+'</div>';
+if(D.bil)html+='<div class="card enter"><div class="kick">Bilan de la semaine '+D.bil+'</div><p>Une semaine se termine. Prends le temps d\'un bilan approfondi, avec tes moyennes de la semaine.</p><button type="button" class="btn pri block" data-act="sheet" data-v="r:'+D.bil+'">Ouvrir mon bilan</button></div>';
+if(D.fin)html+='<div class="card enter"><div class="kick">Bilan des trente jours</div><p>Compare qui tu étais au premier jour à qui tu es aujourd\'hui.</p><button type="button" class="btn pri block" data-act="sheet" data-v="final">Ouvrir mon bilan comparatif</button></div>';
+html+=doneBtn(n,"exercice","J'ai terminé l'exercice","soir")}
+else if(ui.sec==="soir"){html+='<div class="card enter"><div class="kick">Mon rituel du soir<span>environ 10 minutes</span></div>'+fields(scope,eveningFields(n))+'</div>';
+if(D.bil)html+='<div class="card enter"><div class="kick">Bilan de la semaine '+D.bil+'</div><button type="button" class="btn pri block" data-act="sheet" data-v="r:'+D.bil+'">Ouvrir mon bilan</button></div>';
+if(D.fin)html+='<div class="card enter"><div class="kick">Bilan des trente jours</div><button type="button" class="btn pri block" data-act="sheet" data-v="final">Ouvrir mon bilan comparatif</button></div>';
+html+=doneBtn(n,"soir","J'ai terminé ma soirée","libre")}
+else{html+='<div class="card enter big"><div class="kick">Journal libre<span>sans consigne</span></div><p style="font-style:italic;color:var(--soft)">Écris ce qui vient, sans te relire et sans te corriger. Cette page n\'appartient qu\'à toi.</p>'+fld(scope,{t:"area",id:"j_free",l:"Ma page du "+fmtLong(dateOf(n)),ph:"",rows:14})+'</div>'+doneBtn(n,"libre","Fermer ma page du jour","")}
+return html}
+
+function viewLight(n){var D=DD(n),scope="d:"+n,dn=(S.days[n]&&S.days[n].done)||{};
+var sl={t:"scales",id:"s_pm",l:"Mon état en ce moment",items:METRICS.map(function(m){return m[1]})};
+return'<div class="card enter"><div class="kick">Version douce<span>environ 5 minutes</span></div><p style="font-style:italic;color:var(--soft)">Aujourd’hui, tu fais seulement l’essentiel, sans rien te reprocher. Le reste t’attend, sans date limite.</p>'+fld(scope,sl)+'</div>'+
+'<div class="card enter"><div class="kick">Mon affirmation</div><div class="quote aff">'+h(D.aff)+'</div><div class="kick" style="margin-top:16px">Mon verset</div><div class="quote"><div class="verse">«&nbsp;'+h(D.v.t)+'&nbsp;»</div><div class="vref">'+h(D.v.r)+'</div></div></div>'+
+'<div class="card enter"><div class="kick">Une seule question</div>'+fld(scope,{t:"area",id:"e_dq",l:D.dq,ph:"",rows:3})+fld(scope,{t:"line",id:"e_grat_0",l:"Une chose pour laquelle je suis reconnaissante",ph:"Merci pour…"})+fld(scope,{t:"area",id:"e_dieu",l:"Ce que je dépose devant Dieu ce soir",ph:"",rows:2})+'</div>'+
+'<div class="card enter"><div class="kick">Ma prière</div><p class="pray">'+h(D.pr)+'</p></div>'+
+'<div class="fin"><button type="button" class="btn '+(dn.light?"done":"pri")+' block" data-act="lightdone">'+(dn.light?"✓ Journée accomplie : rouvrir":"J\'ai terminé : c\'est suffisant pour aujourd\'hui")+'</button></div>'}
+function viewCal(){var t=todayN(),rt=rawToday(),html='<h1 class="page-t">Mon chemin</h1><p class="page-s">'+(S.start?"Commencé le "+h(fmtFull(parseD(S.start))):"")+'</p>'+orn();
+html+='<div class="ph"><span class="phase">Avant de commencer</span><h3>Mon point de départ</h3></div><div class="cal"><button type="button" class="med '+status(0)+(ui.day===0?" sel":"")+'" data-act="day" data-v="0" aria-label="Jour 0, bilan personnel initial"><span class="c">0</span><span class="d">bilan</span></button></div>';
+PHASES.forEach(function(p,pi){var a=[1,8,15,22][pi],b=[7,14,21,30][pi];html+='<div class="ph"><span class="phase">Phase '+ROMAN[pi]+' · '+p.r+'</span><h3>'+h(p.n)+'</h3></div><div class="cal">';
+for(var n=a;n<=b;n++){var st=status(n);html+='<button type="button" class="med '+st+(rt===n?" today":"")+(ui.day===n?" sel":"")+'" data-act="day" data-v="'+n+'" aria-label="Jour '+n+', '+h(fmtLong(dateOf(n)))+'"><span class="c">'+n+'</span><span class="d">'+h(fmtShort(dateOf(n)))+'</span></button>'}
+html+='</div>'});
+html+='<div class="legend"><span><i style="background:var(--bord)"></i>aujourd\'hui</span><span><i style="box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--gold)"></i>commencé</span><span><i style="background:var(--gold)"></i>accompli</span></div><p class="page-s" style="margin-top:20px">Aucun jour n\'est manqué. Ton journal t\'attend là où tu le reprends.</p>';return html}
+
+function chartSvg(k){var W=340,H=210,Lm=30,Rm=14,Tm=16,Bm=28,pts=[];
+function X(n){return Lm+n*(W-Lm-Rm)/30}function Y(v){return Tm+(10-v)*(H-Tm-Bm)/9}
+for(var n=0;n<=30;n++){var v=mval(n,k);if(v)pts.push([n,v])}
+var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe d\'évolution"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A66B" stop-opacity=".45"/><stop offset="1" stop-color="#C9A66B" stop-opacity="0"/></linearGradient></defs>';
+[2,4,6,8,10].forEach(function(v){s+='<line x1="'+Lm+'" x2="'+(W-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#C9A66B" stroke-opacity=".35" stroke-width=".7"/><text x="'+(Lm-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+v+'</text>'});
+[0,7,14,21,30].forEach(function(n){s+='<text x="'+X(n)+'" y="'+(H-8)+'" text-anchor="middle">J'+n+'</text>'});
+if(!pts.length){return s+'<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" style="font-style:italic;font-size:14px">Tes courbes apparaîtront au fil des jours</text></svg>'}
+var d=pts.map(function(p,i){return(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
+if(pts.length>1)s+='<path d="'+d+" L"+X(pts[pts.length-1][0]).toFixed(1)+" "+Y(1)+" L"+X(pts[0][0]).toFixed(1)+" "+Y(1)+'Z" fill="url(#gf)"/>';
+s+='<path d="'+d+'" fill="none" stroke="#722F37" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="'+(last?5:3)+'" fill="'+(last?"#722F37":"#FFF8F0")+'" stroke="'+(last?"#C9A66B":"#722F37")+'" stroke-width="'+(last?2:1.4)+'"/>'});
+var lp=pts[pts.length-1];s+='<text x="'+X(lp[0])+'" y="'+(Y(lp[1])-10)+'" text-anchor="'+(lp[0]>26?"end":"middle")+'" style="fill:#722F37;font-size:13px;font-weight:600">'+lp[1]+'</text>';
+return s+'</svg>'}
+function avg(k,a,b){var s=0,c=0;for(var n=a;n<=b;n++){var v=mval(n,k);if(v){s+=v;c++}}return c?s/c:null}
+function f1(x){return x==null?"…":(Math.round(x*10)/10).toString().replace(".",",")}
+function viewEvo(){var html='<h1 class="page-t">Mon évolution</h1><p class="page-s">Ce que tu traverses, jour après jour.</p>'+orn();
+html+='<div class="card enter"><div class="chips" style="margin-bottom:12px">'+METRICS.map(function(m){return'<button type="button" class="chip'+(ui.metric===m[0]?" on":"")+'" data-act="metric" data-v="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+chartSvg(ui.metric)+'<div class="ends" style="padding-right:0;margin-top:6px"><span>Matin et soir confondus : la valeur du soir prime.</span></div></div>';
+html+='<div class="card enter"><div class="kick">Vue d\'ensemble</div>'+METRICS.map(function(m){var f=null,l=null;for(var n=0;n<=30;n++){var v=mval(n,m[0]);if(v){if(f==null)f=v;l=v}}return'<div class="ovr"><b>'+m[1]+'</b><span>'+(f==null?"…":f+" → "+l)+'</span><em>moy. '+f1(avg(m[0],1,30))+'</em></div>'}).join("")+'</div>';
+html+='<div class="card enter"><div class="kick">Mes bilans</div>';
+for(var w=1;w<=4;w++){var r=S.reviews[w],has=r&&Object.keys(r.v||{}).length;html+='<button type="button" class="bil" data-act="sheet" data-v="r:'+w+'"><span><b>Bilan de la semaine '+w+'</b><small>Jours '+((w-1)*7+1)+' à '+(w*7)+'</small></span><span class="tag'+(has?" ok":"")+'">'+(has?"rédigé":"à écrire")+'</span></button>'}
+var fr=S.reviews.final,fh=fr&&Object.keys(fr.v||{}).length;html+='<button type="button" class="bil" data-act="sheet" data-v="final"><span><b>Bilan comparatif</b><small>Jour 1 et jour 30</small></span><span class="tag'+(fh?" ok":"")+'">'+(fh?"rédigé":"à écrire")+'</span></button></div>';return html}
+
+var GL={q:["Mes qualités","Une qualité que je reconnais en moi…"],v:["Mes victoires","Une victoire, même discrète…"],p:["Mes prises de conscience","Ce que j'ai compris…"],l:["Mes limites","Une limite que je pose ou que je veux poser…"]};
+function viewGarden(){var g=ui.garden,list=S.garden[g]||[];var html='<h1 class="page-t">Mon jardin</h1><p class="page-s">Ce que je cultive en moi, et que je veux retrouver.</p>'+orn()+'<div class="gt">'+Object.keys(GL).map(function(k){return'<button type="button" class="chip'+(g===k?" on":"")+'" data-act="gtab" data-v="'+k+'">'+GL[k][0]+' <span style="opacity:.7">'+(S.garden[k].length||"")+'</span></button>'}).join("")+'</div>';
+html+='<div class="card enter"><div class="kick">'+GL[g][0]+'</div><label class="fl"><span class="sr">Nouvelle entrée</span><textarea class="ta" id="gadd" rows="2" placeholder="'+h(GL[g][1])+'"></textarea></label><button type="button" class="btn pri block" data-act="gadd">Ajouter à mon jardin</button></div>';
+html+='<div class="card enter">'+(list.length?list.slice().reverse().map(function(it,ri){var i=list.length-1-ri;return'<div class="gi"><p>'+esc(it.t)+'<small>'+esc(it.d?fmtFull(parseD(it.d)):"")+'</small></p><button type="button" data-act="gdel" data-v="'+i+'" aria-label="Retirer cette entrée">×</button></div>'}).join(""):'<p class="empty">Rien pour l\'instant. Chaque ligne que tu ajoutes ici est une graine.</p>')+'</div>';return html}
+
+function viewSet(){return'<h1 class="page-t">Réglages</h1><p class="page-s">Ton journal reste sur cet appareil, chiffré.</p>'+orn()+
+'<div class="card enter set"><div class="kick">Mes dates</div><h2>Début du parcours</h2><div class="row"><input type="date" id="startDate" value="'+esc(S.start||iso(new Date()))+'" aria-label="Date de début"><p class="hint">Le jour 1 correspond à cette date. Le jour 0 (bilan initial) se fait avant. Changer la date ne supprime rien.</p></div></div>'+
+'<div class="card enter set"><div class="kick">Sécurité</div><h2>Mot de passe</h2><p class="hint">Tes pages sont chiffrées sur cet appareil avec ton mot de passe. Le journal se verrouille seul après une minute passée hors de l\'application.</p><div class="row"><button type="button" class="btn pri block" data-act="lock">Verrouiller maintenant</button><button type="button" class="btn block" data-act="chpw">Changer mon mot de passe</button></div></div>'+
+'<div class="card enter set"><div class="kick">Mes données</div><h2>Sauvegarde et restauration</h2><p class="hint">Tout ce que tu écris est enregistré automatiquement, chiffré, sur cet appareil. Rien n\'est envoyé ailleurs. La sauvegarde est un fichier chiffré : garde-le dans Fichiers ou iCloud Drive pour pouvoir tout retrouver sur un autre téléphone.</p><div class="row">'+
+'<button type="button" class="btn pri block" data-act="export">Enregistrer une sauvegarde</button><button type="button" class="btn block" data-act="copyexp">Copier la sauvegarde (texte)</button><button type="button" class="btn block" data-act="restore">Restaurer mes données</button></div><p class="st" id="stmsg" style="margin-top:12px"></p></div>'+
+'<div class="card enter set"><div class="kick">Mon exemplaire</div><h2>Exporter en PDF</h2><p class="hint">Un document avec toutes tes réponses, jour par jour, ton jardin et tes bilans. Tu peux le protéger par un mot de passe.</p><div class="row"><button type="button" class="btn pri block" data-act="pdf">Créer mon PDF</button></div></div>'+
+'<div class="card enter set"><div class="kick">Recommencer</div><h2>Effacer mes réponses</h2><p class="hint">Supprime définitivement toutes les réponses de ce journal. Fais d\'abord une sauvegarde.</p><div class="row"><button type="button" class="btn danger block" data-act="reset">Effacer mes réponses</button></div></div>'}
+function statusLine(){var el=document.getElementById("stmsg");if(!el)return;var t=lastSaved?"Dernier enregistrement chiffré : "+lastSaved.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+". ":"Enregistrement automatique actif. ";
+var ex=S.lastExport?"Dernière sauvegarde : "+fmtFull(new Date(S.lastExport))+".":"Aucune sauvegarde enregistrée pour l'instant.";el.textContent=t+ex+(storeOK?"":" Le stockage de cet appareil a signalé une erreur : fais une sauvegarde.");
+try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){var e2=document.getElementById("stmsg");if(e2&&p)e2.textContent+=" Stockage protégé par l'appareil."})}catch(e){}}
+function backupDue(){var c=0;Object.keys(S.days).forEach(function(k){if(hasContent(+k))c++});if(c<2)return false;if(!S.lastExport)return true;return Date.now()-new Date(S.lastExport).getTime()>7*864e5}
+function weekAvg(w){var a=(w-1)*7+1,b=w*7;return'<div class="card"><div class="kick">Mes moyennes de la semaine</div>'+METRICS.map(function(m){return'<div class="ovr"><b>'+m[1]+'</b><em>'+f1(avg(m[0],a,b))+' / 10</em></div>'}).join("")+'</div>'}
+function sheetReview(w){var scope="r:"+w;return'<div class="wrap enter"><button type="button" class="back" data-act="close"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>'+orn()+'<h1 class="page-t">Bilan de la semaine '+w+'</h1><p class="page-s">Jours '+((w-1)*7+1)+' à '+(w*7)+' · '+h(PHASES[phaseOf(w*7)].n)+'</p>'+weekAvg(w)+'<div class="card">'+fields(scope,reviewFields())+'</div><div class="fin"><button type="button" class="btn pri block" data-act="close">Refermer mon bilan</button></div></div>'}
+function barRow(label,a,b){return'<div class="mrow"><b>'+label+'</b><div class="line"><span style="min-width:48px">Jour 1</span><div class="bar g"><i style="width:'+(a?a*10:0)+'%"></i></div><em>'+(a||"…")+'</em></div><div class="line"><span style="min-width:48px">Jour 30</span><div class="bar"><i style="width:'+(b?b*10:0)+'%"></i></div><em>'+(b||"…")+'</em></div></div>'}
+function domCard(){var rows=DOM0.map(function(d,i){return barRow(h(d),gv("d:0","x0_0_"+i),gv("r:final","g_"+i)).replace("Jour 1","Départ").replace("Jour 30","Aujourd'hui")}).join("");
+return'<div class="card"><div class="kick">Mon bilan de départ, revisité</div>'+rows+fld("r:final",{t:"scales",id:"g",l:"Où j'en suis aujourd'hui sur chaque domaine",items:DOM0})+'</div>'}
+function sheetFinal(){var scope="r:final",w1=gv("d:1",WORD1),w30=gv("d:30",WORD30);
+var rows=METRICS.map(function(m){return barRow(m[1],mval(1,m[0]),mval(30,m[0]))}).join("");
+var cmp='<div class="card"><div class="kick">Du premier au trentième jour</div>'+rows.replace(/class="bar g"/g,'class="cmp-bar bar g"').replace(/class="bar"/g,'class="cmp-bar bar"')+'</div>';
+return'<div class="wrap enter"><button type="button" class="back" data-act="close"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>'+orn()+'<h1 class="page-t">Bilan comparatif</h1><p class="page-s">Qui j\'étais, qui je suis.</p>'+cmp+
+domCard()+'<div class="card"><div class="kick">Me décrire en trois mots</div><div class="words"><div><small>Jour 1</small>'+(w1?esc(w1):"…")+'</div><div><small>Jour 30</small>'+(w30?esc(w30):"…")+'</div></div></div><div class="card">'+fields(scope,finalFields())+'</div><div class="fin"><button type="button" class="btn pri block" data-act="close">Refermer mon bilan</button></div></div>'}
+
+var ICONS={today:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M20 5.5C20 4.7 19.3 4 18.5 4H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>',
+cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
+evo:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 18c3-1 4-5 7-6s4 2 9-6"/><circle cx="20" cy="6" r="1.4"/></svg>',
+garden:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2"/><ellipse cx="12" cy="4.6" rx="1.8" ry="2.6"/><ellipse cx="12" cy="13.4" rx="1.8" ry="2.6"/><ellipse cx="7.6" cy="9" rx="2.6" ry="1.8"/><ellipse cx="16.4" cy="9" rx="2.6" ry="1.8"/><path d="M12 16v5"/></svg>',
+set:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'};
+var TABS=[["today","Journal"],["cal","Chemin"],["evo","Évolution"],["garden","Jardin"],["set","Réglages"]];
+function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return'<button type="button" data-act="tab" data-v="'+t[0]+'" class="'+(ui.tab===t[0]&&!ui.sheet?"on":"")+'" aria-label="'+t[1]+'">'+ICONS[t[0]]+'<span>'+t[1]+'</span></button>'}).join("")}
+function render(keepScroll){var m=document.getElementById("main"),y=m.scrollTop;var v={today:viewToday,cal:viewCal,evo:viewEvo,garden:viewGarden,set:viewSet}[ui.tab];m.innerHTML='<div class="wrap enter">'+v()+'</div>';m.scrollTop=keepScroll?y:0;renderTabs();autogrow(m);if(ui.tab==="set")statusLine();
+var old=document.getElementById("sheet");
+if(ui.sheet){if(!old){old=document.createElement("div");old.id="sheet";old.className="sheet";document.getElementById("app").appendChild(old)}old.innerHTML=ui.sheet==="final"?sheetFinal():sheetReview(+ui.sheet.split(":")[1]);autogrow(old)}else if(old){old.remove()}}
+function autogrow(root){root.querySelectorAll("textarea.ta").forEach(function(t){grow(t)})}
+function grow(t){t.style.height="auto";var mh=parseInt(getComputedStyle(t).minHeight)||96;t.style.height=Math.max(mh,t.scrollHeight+2)+"px"}
+
+document.addEventListener("input",function(e){var t=e.target;if(t.id==="gadd"){grow(t);return}if(!t.dataset||!t.dataset.f)return;
+if(t.type==="range"){var v=+t.value;t.classList.remove("untouched");var o=t.nextElementSibling;o.classList.remove("unset");o.textContent=v+" / 10";setVal(t.dataset.s,t.dataset.f,v)}
+else{setVal(t.dataset.s,t.dataset.f,t.value);if(t.tagName==="TEXTAREA")grow(t)}});
+function rangeCommit(e){var t=e.target;if(t.type==="range"&&t.dataset.f&&t.classList.contains("untouched")){var v=+t.value;t.classList.remove("untouched");var o=t.nextElementSibling;o.classList.remove("unset");o.textContent=v+" / 10";setVal(t.dataset.s,t.dataset.f,v)}}
+document.addEventListener("pointerup",rangeCommit);document.addEventListener("touchend",rangeCommit);document.addEventListener("change",function(e){if(e.target.id==="startDate"){var v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){S.start=v;queue();toast("Date enregistrée")}}if(e.target.id==="fileIn")readFile(e.target.files[0])});
+
+document.addEventListener("click",function(e){var el=e.target.closest("button");if(!el)return;
+if(el.dataset.chip!=null){var sc=el.dataset.s,id=el.dataset.f,val=el.dataset.chip,max=+el.dataset.max,cur=(gv(sc,id)||[]).slice(),i=cur.indexOf(val);
+if(i>-1){cur.splice(i,1);el.classList.remove("on")}else{if(max&&cur.length>=max){toast("Au plus "+max+" choix",true);return}cur.push(val);el.classList.add("on")}setVal(sc,id,cur);return}
+if(el.dataset.seg!=null){var sc2=el.dataset.s,id2=el.dataset.f,cur2=gv(sc2,id2),val2=el.dataset.seg,sibs=el.parentNode.querySelectorAll(".chip");sibs.forEach(function(b){b.classList.remove("on")});
+if(cur2===val2){setVal(sc2,id2,"")}else{el.classList.add("on");setVal(sc2,id2,val2)}return}
+var act=el.dataset.act;if(!act)return;var v2=el.dataset.v;
+switch(act){
+case"tab":ui.tab=v2;ui.sheet=null;render();break;
+case"prev":go(ui.day-1);break;case"next":go(ui.day+1);break;
+case"day":ui.tab="today";go(+v2,true);break;
+case"sec":ui.sec=v2;render();break;
+case"done":{var d=dayObj(ui.day,true);d.done=d.done||{};var on=!d.done[v2];d.done[v2]=on;queue();if(on&&el.dataset.next){ui.sec=el.dataset.next;toast("Beau travail")}render();break}
+case"sheet":ui.sheet=v2;render(true);document.getElementById("sheet").scrollTop=0;break;
+case"close":ui.sheet=null;render(true);break;
+case"metric":ui.metric=v2;render(true);break;
+case"gtab":ui.garden=v2;render();break;
+case"gadd":{var ta=document.getElementById("gadd"),tx=ta.value.trim();if(!tx){ta.focus();return}S.garden[ui.garden].push({t:tx,d:iso(new Date())});queue();render(true);toast("Ajouté à ton jardin");break}
+case"gdel":ask("Retirer cette entrée de ton jardin ?","Retirer").then(function(ok){if(ok){S.garden[ui.garden].splice(+v2,1);queue();render(true)}});break;
+case"export":doExport();break;case"copyexp":copyExport();break;case"restore":showRestore();break;case"pdf":doPdf();break;case"reset":doReset();break;
+case"light":{var dl=dayObj(ui.day,true);dl.light=!dl.light;queue();render();break}
+case"lightdone":{var dd=dayObj(ui.day,true);dd.done=dd.done||{};dd.done.light=!dd.done.light;queue();if(dd.done.light)toast("C'est suffisant. Belle journée");render();break}
+case"bkoff":ui.bk=true;render(true);break;
+case"lock":lock();break;case"chpw":changePw();break}});
+function go(n,fromCal){n=Math.max(0,Math.min(30,n));ui.day=n;S.last=n;ui.sec=fromCal?"matin":ui.sec;ui.gap=false;queue();render()}
+
+function openDlg(html){var d=document.getElementById("dlg");document.getElementById("dlgbox").innerHTML=html;d.classList.add("show")}
+function closeDlg(){document.getElementById("dlg").classList.remove("show")}
+function ask(msg,okLabel){return new Promise(function(res){openDlg('<p>'+h(msg)+'</p><div class="bt"><button type="button" class="btn pri" id="dOk">'+h(okLabel||"Confirmer")+'</button><button type="button" class="btn" id="dNo">Annuler</button></div>');document.getElementById("dOk").onclick=function(){closeDlg();res(true)};document.getElementById("dNo").onclick=function(){closeDlg();res(false)}})}
+function info(msg){openDlg('<p>'+h(msg)+'</p><div class="bt"><button type="button" class="btn pri" id="dOk">Fermer</button></div>');document.getElementById("dOk").onclick=closeDlg}
+
+function stamp(){return iso(new Date())}
+function deliver(name,mime,data,label,isPdf){var blob=new Blob([data],{type:mime}),file=null;try{file=new File([blob],name,{type:mime})}catch(e){}
+var url=URL.createObjectURL(blob),can=false;try{can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+openDlg('<p>'+h(label)+'</p><div class="bt">'+(can?'<button type="button" class="btn pri" id="dSh">Enregistrer ou partager</button>':'')+'<a class="btn'+(can?'':' pri')+'" id="dDl" href="'+url+'" download="'+esc(name)+'">Télécharger</a>'+(isPdf?'<a class="btn" href="'+url+'" target="_blank" rel="noopener">Ouvrir</a>':'')+'<button type="button" class="btn" id="dOk">Fermer</button></div>');
+document.getElementById("dOk").onclick=closeDlg;if(can)document.getElementById("dSh").onclick=function(){navigator.share({files:[file],title:name}).catch(function(){})}}
+function promptPw(msg,conf,optional){return new Promise(function(res){openDlg('<p>'+h(msg)+'</p><input type="password" id="ppw" class="pin" autocomplete="off" placeholder="'+(optional?"Laisser vide pour aucun":"Mot de passe")+'" aria-label="Mot de passe">'+(conf?'<input type="password" id="ppw2" class="pin" autocomplete="off" placeholder="Confirmer" aria-label="Confirmer le mot de passe">':'')+'<p class="st" id="pmsg"></p><div class="bt"><button type="button" class="btn pri" id="pOk">Valider</button><button type="button" class="btn" id="pNo">Annuler</button></div>');
+var m=document.getElementById("pmsg");document.getElementById("pNo").onclick=function(){closeDlg();res(null)};
+document.getElementById("pOk").onclick=function(){var v=document.getElementById("ppw").value;if(!v&&optional){closeDlg();res("");return}if(!v){m.textContent="Saisis le mot de passe.";return}if(conf){if(v.length<8){m.textContent="Il faut 8 caractères au moins.";return}if(v!==document.getElementById("ppw2").value){m.textContent="Les deux mots de passe ne sont pas identiques.";return}}closeDlg();res(v)}})}
+function doExport(){if(!vault)return;flush();persist().then(function(){return envelope(S)}).then(function(env){S.lastExport=new Date().toISOString();queue();deliver("journal-ella-sauvegarde-"+stamp()+".json","text/plain",JSON.stringify(env),"Ta sauvegarde chiffrée est prête. Elle ne peut être lue qu'avec ton mot de passe. Enregistre-la dans Fichiers ou iCloud Drive.")}).catch(function(){info("La sauvegarde n'a pas pu être créée.")})}
+function copyText(txt){var done=function(){toast("Copié")},fail=function(){toast("Copie impossible : utilise « Enregistrer une sauvegarde »",true)};try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}}
+function copyExport(){if(!vault)return;flush();persist().then(function(){return envelope(S)}).then(function(env){S.lastExport=new Date().toISOString();queue();copyText(JSON.stringify(env))})}
+function showRestore(){openDlg('<p>Choisis ton fichier de sauvegarde, ou colle ici le texte copié.</p><input type="file" id="fileIn" style="margin-bottom:12px;max-width:100%"><textarea id="pasteIn" placeholder="Coller la sauvegarde ici"></textarea><div class="bt"><button type="button" class="btn pri" id="dGo">Restaurer depuis le texte</button><button type="button" class="btn" id="dNo">Annuler</button></div>');
+document.getElementById("dNo").onclick=closeDlg;document.getElementById("dGo").onclick=function(){var t=document.getElementById("pasteIn").value;closeDlg();importBackup(t)}}
+function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){closeDlg();importBackup(String(r.result||""))};r.onerror=function(){toast("Lecture impossible",true)};r.readAsText(f)}
+function openBackup(o){var cur=(vault&&o.salt===b64(vault.salt))?unseal(vault.key,o).then(function(d){return{data:d,pw:null}}).catch(function(){return null}):Promise.resolve(null);
+return cur.then(function(r){if(r)return r;return promptPw("Saisis le mot de passe de cette sauvegarde.",false).then(function(pw){if(pw==null)return null;return dKey(pw,unb64(o.salt),o.iter).then(function(k){return unseal(k,o)}).then(function(d){return{data:d,pw:pw}})})})}
+function importBackup(txt){var o;try{o=JSON.parse(txt)}catch(e){toast("Ce texte n'est pas une sauvegarde valide",true);return}
+if(!o||o.app!=="ella30"||!(o.ct||o.data)){toast("Ce n'est pas une sauvegarde de ce journal",true);return}
+var get=o.ct?openBackup(o):Promise.resolve({data:o.data,pw:null});
+get.then(function(r){if(!r)return;var data=migrate(r.data);
+if(vault){return ask("Remplacer le contenu actuel du journal par cette sauvegarde ?","Restaurer").then(function(ok){if(!ok)return;S=data;return persist().then(function(){ui.day=Math.min(30,S.last||0);ui.sheet=null;ui.tab="today";ui.sec="matin";render();toast("Données restaurées")})})}
+var pwP=r.pw?Promise.resolve(r.pw):promptPw("Choisis un mot de passe pour ce journal sur cet appareil.",true);
+return pwP.then(function(pw){if(pw==null)return;return createVault(pw,data).then(function(){enter(false);toast("Données restaurées")})})}).catch(function(){toast("Mot de passe incorrect ou fichier altéré",true)})}
+function changePw(){promptPw("Saisis ton mot de passe actuel.",false).then(function(cur){if(cur==null)return;return readEnv().then(function(env){return dKey(cur,unb64(env.salt),env.iter).then(function(k){return unseal(k,env)})}).then(function(){return promptPw("Choisis ton nouveau mot de passe.",true)}).then(function(nw){if(nw==null)return;var salt=crypto.getRandomValues(new Uint8Array(16));return dKey(nw,salt,ITER).then(function(k){vault={key:k,salt:salt,iter:ITER};return persist()}).then(function(){toast("Mot de passe modifié")})})}).catch(function(){toast("Mot de passe actuel incorrect",true)})}
+function doReset(){ask("Effacer définitivement toutes tes réponses sur cet appareil ?","Continuer").then(function(a){if(!a)return;ask("Dernière confirmation : cette action est irréversible.","Tout effacer").then(function(b){if(!b)return;var st=S.start;S=S0();S.start=st;persist();ui.day=0;ui.sec="matin";ui.tab="today";render();toast("Journal remis à zéro")})})}
+
+function collect(scope,f){var out=[],g=function(k){return gv(scope,k)},id=f.id,i,v;
+switch(f.t){
+case"area":case"line":v=g(id);if(v&&String(v).trim())out.push([f.l,String(v)]);break;
+case"scale":v=g(id);if(v)out.push([f.l,v+" / 10"]);break;
+case"seg":v=g(id);if(v)out.push([f.l,v]);break;
+case"chips":v=g(id);if(v&&v.length)out.push([f.l,v.join(", ")]);break;
+case"list":{var a=[];for(i=0;i<f.n;i++){v=g(id+"_"+i);if(v&&v.trim())a.push((f.pre||(i+1)+". ")+v)}if(a.length)out.push([f.l,a.join("\n")]);break}
+case"rows":{var r=[];for(i=0;i<f.n;i++){var t=g(id+"_"+i+"_t"),c=g(id+"_"+i+"_c");if(t&&t.trim()||c)r.push((t||"")+(c?" ("+c+")":""))}if(r.length)out.push([f.l,r.join("\n")]);break}
+case"pairs":{var p=[];for(i=0;i<f.n;i++){var x=g(id+"_"+i+"_a"),y=g(id+"_"+i+"_b");if(x&&x.trim()||y&&y.trim())p.push((x||"")+" / "+(y||""))}if(p.length)out.push([f.l,p.join("\n")]);break}
+case"scales":{var s=[];for(i=0;i<f.items.length;i++){v=g(id+"_"+i);if(v)s.push(f.items[i]+" : "+v+" / 10")}if(s.length)out.push([f.l,s.join("\n")]);break}}
+return out}
+
+function doPdf(){if(!window.jspdf||!window.jspdf.jsPDF){info("Le module PDF n'est pas disponible. Ferme puis rouvre l'application, et réessaie.");return}
+promptPw("Protéger le PDF par un mot de passe ? Laisse vide pour un PDF sans protection.",false,true).then(function(pw){if(pw===null)return;var doc;try{doc=buildPdf(pw||"")}catch(e){info("Le PDF n'a pas pu être créé.");return}
+deliver("journal-ella-30-jours-"+stamp()+".pdf","application/pdf",doc.output("arraybuffer"),pw?"Ton PDF protégé est prêt. Enregistre-le dans Fichiers ou ouvre-le.":"Ton PDF est prêt. Il n'est pas protégé : garde-le en lieu sûr.",true)})}
+function buildPdf(pw){var J=window.jspdf.jsPDF,doc=new J(Object.assign({unit:"mm",format:"a4"},pw?{encryption:{userPassword:pw,ownerPassword:pw+"#ella",userPermissions:["print","copy"]}}:{})),W=210,H=297,M=20,CW=W-2*M,y=0;
+function P(s){return String(s==null?"":s).replace(/[\u2014\u2013]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/ | /g," ").replace(/[^\n -~ -ÿŒœ…€]/g,"")}
+function ens(hh){if(y+hh>H-24){doc.addPage();y=26}}
+function para(txt,size,style,col,ind,lh){doc.setFont("times",style);doc.setFontSize(size);doc.setTextColor(col[0],col[1],col[2]);var ls=doc.splitTextToSize(P(txt),CW-(ind||0)),step=size*0.3528*(lh||1.38);ls.forEach(function(l){ens(step);doc.text(l,M+(ind||0),y);y+=step})}
+function gap(g){y+=g}
+function rule(){ens(4);doc.setDrawColor(201,166,107);doc.setLineWidth(.25);doc.line(M,y,W-M,y);y+=4}
+doc.setFillColor(74,21,37);doc.rect(0,0,W,H,"F");doc.setDrawColor(201,166,107);doc.setLineWidth(.5);doc.rect(11,11,W-22,H-22);doc.setLineWidth(.2);doc.rect(14.5,14.5,W-29,H-29);
+doc.setLineWidth(.3);for(var k=0;k<5;k++){var an=k*72*Math.PI/180;doc.ellipse(W/2+Math.sin(an)*4.6,92-Math.cos(an)*4.6,1.9,3.2)}doc.circle(W/2,92,1,"F");doc.line(W/2-38,92,W/2-12,92);doc.line(W/2+12,92,W/2+38,92);
+doc.setTextColor(201,166,107);doc.setFont("times","bold");doc.setFontSize(44);doc.text("E  L  L  A",W/2,128,{align:"center"});doc.setLineWidth(.3);doc.line(W/2-18,138,W/2+18,138);
+doc.setFont("times","italic");doc.setFontSize(25);doc.text("30 jours pour me choisir",W/2,155,{align:"center"});
+doc.setFont("times","normal");doc.setFontSize(10.5);doc.text("MON JOURNAL DE TRANSFORMATION",W/2,170,{align:"center",charSpace:1});doc.text("PERSONNELLE ET SPIRITUELLE",W/2,176,{align:"center",charSpace:1});
+doc.setFont("times","italic");doc.setFontSize(14);var q=doc.splitTextToSize(P("« Apprendre à m'aimer, à me respecter et à vivre sans culpabilité. »"),110);doc.text(q,W/2,205,{align:"center"});
+if(S.start){doc.setFont("times","normal");doc.setFontSize(10);doc.text(P("Du "+fmtFull(dateOf(1))+" au "+fmtFull(dateOf(30))),W/2,H-28,{align:"center"})}
+doc.addPage();y=26;
+para("Mes réponses, jour par jour",20,"bold",[114,47,55],0);gap(2);rule();gap(2);
+for(var n=0;n<=30;n++){var d=S.days[n];if(!d)continue;var sc="d:"+n,D=DD(n),secs=[["Matin",morningFields(n).concat(morningAfter(n)).filter(function(f){return true})],["Exercice : "+D.ex.t,exFields(n)],["Soir",eveningFields(n)],["Journal libre",[{t:"area",id:"j_free",l:"Ma page"}]]],blocks=[];
+secs.forEach(function(s){var items=[];s[1].forEach(function(f){items=items.concat(collect(sc,f))});if(items.length)blocks.push([s[0],items])});if(!blocks.length)continue;
+ens(30);gap(4);para("Jour "+n+" : "+D.t,15,"bold",[114,47,55],0);para(n===0?"Avant le premier jour":fmtLong(dateOf(n)),10.5,"italic",[123,90,98],0);gap(1);
+blocks.forEach(function(b){gap(2);para(b[0].toUpperCase(),9,"bold",[138,104,48],0);b[1].forEach(function(it){gap(1);para(it[0],10.5,"italic",[123,90,98],0);para(it[1],11.5,"normal",[59,28,36],3)})});gap(3);rule()}
+var gs=false;Object.keys(GL).forEach(function(k){if(S.garden[k].length){if(!gs){doc.addPage();y=26;para("Mon jardin",20,"bold",[114,47,55],0);gap(2);rule();gs=true}gap(3);para(GL[k][0],14,"bold",[114,47,55],0);S.garden[k].forEach(function(it){gap(1);para("- "+it.t+(it.d?"  ("+fmtFull(parseD(it.d))+")":""),11.5,"normal",[59,28,36],2)})}});
+var rs=false;for(var w=1;w<=4;w++){var items=[];reviewFields().forEach(function(f){items=items.concat(collect("r:"+w,f))});if(items.length){if(!rs){doc.addPage();y=26;para("Mes bilans",20,"bold",[114,47,55],0);gap(2);rule();rs=true}gap(3);para("Semaine "+w+" (jours "+((w-1)*7+1)+" à "+(w*7)+")",14,"bold",[114,47,55],0);METRICS.forEach(function(m){var a=avg(m[0],(w-1)*7+1,w*7);if(a!=null)para(m[1]+" : moyenne "+f1(a)+" / 10",10.5,"italic",[123,90,98],2)});items.forEach(function(it){gap(1);para(it[0],10.5,"italic",[123,90,98],0);para(it[1],11.5,"normal",[59,28,36],3)})}}
+var fi=[];finalFields().forEach(function(f){fi=fi.concat(collect("r:final",f))});
+var hasCmp=METRICS.some(function(m){return mval(1,m[0])||mval(30,m[0])})||DOM0.some(function(d,i){return gv("r:final","g_"+i)});
+if(fi.length||hasCmp){doc.addPage();y=26;para("Bilan comparatif : jour 1 et jour 30",18,"bold",[114,47,55],0);gap(2);rule();
+METRICS.forEach(function(m){var a=mval(1,m[0]),b=mval(30,m[0]);gap(2);para(m[1],12,"bold",[59,28,36],0);para("Jour 1 : "+(a||"non renseigné")+"     Jour 30 : "+(b||"non renseigné"),11,"normal",[123,90,98],3)});
+DOM0.forEach(function(d,i){var a=gv("d:0","x0_0_"+i),b=gv("r:final","g_"+i);if(a||b){gap(1);para(d+" : départ "+(a||"non renseigné")+"     aujourd'hui "+(b||"non renseigné"),11,"normal",[123,90,98],3)}});
+var w1=gv("d:1",WORD1),w30=gv("d:30",WORD30);if(w1||w30){gap(3);para("Me décrire en trois mots",12,"bold",[59,28,36],0);para("Jour 1 : "+(w1||"non renseigné"),11,"italic",[123,90,98],3);para("Jour 30 : "+(w30||"non renseigné"),11,"italic",[123,90,98],3)}
+fi.forEach(function(it){gap(2);para(it[0],10.5,"italic",[123,90,98],0);para(it[1],11.5,"normal",[59,28,36],3)})}
+var pc=doc.getNumberOfPages();for(var p=2;p<=pc;p++){doc.setPage(p);doc.setDrawColor(201,166,107);doc.setLineWidth(.2);doc.line(M,H-16,W-M,H-16);doc.setFont("times","italic");doc.setFontSize(9);doc.setTextColor(123,90,98);doc.text("30 jours pour me choisir",M,H-11);doc.text(String(p-1),W-M,H-11,{align:"right"})}
+return doc}
+
+function boot(){var c=document.getElementById("cover");
+if(!CR){showCover("unlock");setMsg("Le chiffrement n'est pas disponible ici. Ouvre le journal dans Safari, à son adresse https.",true);return}
+readEnv().then(function(env){showCover(env?"unlock":"setup")}).catch(function(){showCover("setup")});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}}
+function welcome(){var t=new Date();t.setDate(t.getDate()+1);openDlg('<div class="wel"><svg class="orn" aria-hidden="true"><use href="#sprig"/></svg><h2 style="font-family:var(--disp);font-weight:500;color:var(--bord);margin:6px 0 10px">Bienvenue, Ella</h2><p>Ce journal est à toi seule. Commence dès maintenant par ton bilan initial, le jour 0. Choisis ensuite la date du jour 1 : tu pourras la modifier plus tard dans les réglages.</p><input type="date" id="wDate" aria-label="Date du jour 1" value="'+iso(t)+'"><div class="bt"><button type="button" class="btn pri" id="wGo">Commencer mon journal</button></div></div>');
+document.getElementById("wGo").onclick=function(){var v=document.getElementById("wDate").value;S.start=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:iso(t);S.last=0;ui.day=0;persist();closeDlg();render()}}
+boot();
+</script>
+</body>
+</html>
