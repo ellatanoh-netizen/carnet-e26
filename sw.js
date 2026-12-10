@@ -1,4 +1,4 @@
-var VERSION = "ella30-v2";
+var VERSION = "ella30-v3";
 var FILES = ["./", "./index.html", "./fonts.css", "./jspdf.min.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
